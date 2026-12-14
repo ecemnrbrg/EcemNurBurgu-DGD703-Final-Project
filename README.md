@@ -40,12 +40,14 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 
 | | |
 |---|---|
-| Font(s) | Baloo 2 (titles), Nunito (buttons and text) |
+| Font(s) | Sniglet (titles, with a dark outline and a shadow), Nunito (buttons and text) |
 | Colours | #FFF7EC cream (background), #FF7AA8 pink (Play button, hearts), #9D8CFF lavender (other buttons, panels), #FFD23F yellow (stars, score), #2B2550 dark blue (text) |
 | Button style | Rounded, 9-sliced, dark outline and a small 3D bottom edge |
 | Reference resolution | 1920 × 1080, Match 0.5 |
 
 I use dark blue for all the text, because white text is hard to read on pink and lavender.
+
+The fonts are from Google Fonts (SIL Open Font License). The license files are in `Assets/Fonts`.
 
 ## 6. Project Structure
 
@@ -54,10 +56,11 @@ Assets/
   Scenes/    Splash, MainMenu, Game
   Scripts/
   Art/UI/
-  Fonts/
+  Fonts/     Sniglet, Nunito
   Prefabs/
   Audio/
   Plugins/   DOTween
+  Editor/    Peel Party menu (Use Game Fonts)
 ```
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
