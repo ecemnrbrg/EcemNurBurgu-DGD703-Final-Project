@@ -5,7 +5,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Connects the main menu buttons.
-/// Play loads the game, Settings pops the settings panel in, Back hides it again
+/// Play opens the level select panel and Level 1 loads the game.
+/// Settings pops the settings panel in, the Back buttons hide the panels again
 /// and Quit exits the game.
 /// </summary>
 public class MainMenu : MonoBehaviour
@@ -14,43 +15,45 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button playButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button quitButton;
-    [SerializeField] private Button backButton;
+    [SerializeField] private Button backButton;        // Back in the settings panel
+    [SerializeField] private Button levelOneButton;
+    [SerializeField] private Button levelBackButton;   // Back in the level select panel
 
-    [Header("Settings panel")]
+    [Header("Panels")]
     [SerializeField] private RectTransform settingsPanel;
+    [SerializeField] private RectTransform levelSelectPanel;
     [SerializeField] private float panelPopDuration = 0.3f;
 
     [Header("Scenes")]
     [SerializeField] private string gameSceneName = "Game";
     [SerializeField] private float delayBeforeLoad = 0.25f; // lets the button punch play first
 
-    private CanvasGroup settingsGroup;
     private bool isLoading;
 
     private void Awake()
     {
-        settingsGroup = settingsPanel.GetComponent<CanvasGroup>();
-        if (settingsGroup == null)
-        {
-            settingsGroup = settingsPanel.gameObject.AddComponent<CanvasGroup>();
-        }
-        settingsPanel.gameObject.SetActive(false);
+        PreparePanel(settingsPanel);
+        PreparePanel(levelSelectPanel);
     }
 
     private void OnEnable()
     {
-        playButton.onClick.AddListener(PlayGame);
+        playButton.onClick.AddListener(OpenLevelSelect);
         settingsButton.onClick.AddListener(OpenSettings);
-        backButton.onClick.AddListener(CloseSettings);
         quitButton.onClick.AddListener(QuitGame);
+        backButton.onClick.AddListener(CloseSettings);
+        levelOneButton.onClick.AddListener(PlayGame);
+        levelBackButton.onClick.AddListener(CloseLevelSelect);
     }
 
     private void OnDisable()
     {
-        playButton.onClick.RemoveListener(PlayGame);
+        playButton.onClick.RemoveListener(OpenLevelSelect);
         settingsButton.onClick.RemoveListener(OpenSettings);
-        backButton.onClick.RemoveListener(CloseSettings);
         quitButton.onClick.RemoveListener(QuitGame);
+        backButton.onClick.RemoveListener(CloseSettings);
+        levelOneButton.onClick.RemoveListener(PlayGame);
+        levelBackButton.onClick.RemoveListener(CloseLevelSelect);
     }
 
     public void PlayGame()
@@ -65,22 +68,22 @@ public class MainMenu : MonoBehaviour
 
     public void OpenSettings()
     {
-        settingsPanel.DOKill();
-        settingsGroup.DOKill();
-        settingsPanel.gameObject.SetActive(true);
-        settingsPanel.localScale = Vector3.one * 0.8f;
-        settingsGroup.alpha = 0f;
-        settingsPanel.DOScale(1f, panelPopDuration).SetEase(Ease.OutBack).SetUpdate(true);
-        settingsGroup.DOFade(1f, panelPopDuration * 0.8f).SetUpdate(true);
+        OpenPanel(settingsPanel);
     }
 
     public void CloseSettings()
     {
-        settingsPanel.DOKill();
-        settingsGroup.DOKill();
-        settingsPanel.DOScale(0.8f, panelPopDuration * 0.7f).SetEase(Ease.InBack).SetUpdate(true);
-        settingsGroup.DOFade(0f, panelPopDuration * 0.7f).SetUpdate(true)
-            .OnComplete(() => settingsPanel.gameObject.SetActive(false));
+        ClosePanel(settingsPanel);
+    }
+
+    public void OpenLevelSelect()
+    {
+        OpenPanel(levelSelectPanel);
+    }
+
+    public void CloseLevelSelect()
+    {
+        ClosePanel(levelSelectPanel);
     }
 
     public void QuitGame()
@@ -90,5 +93,45 @@ public class MainMenu : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    private static CanvasGroup GetGroup(RectTransform panel)
+    {
+        CanvasGroup group = panel.GetComponent<CanvasGroup>();
+        if (group == null)
+        {
+            group = panel.gameObject.AddComponent<CanvasGroup>();
+        }
+        return group;
+    }
+
+    private void PreparePanel(RectTransform panel)
+    {
+        GetGroup(panel);
+        panel.gameObject.SetActive(false);
+    }
+
+    // The panel pops and fades in
+    private void OpenPanel(RectTransform panel)
+    {
+        CanvasGroup group = GetGroup(panel);
+        panel.DOKill();
+        group.DOKill();
+        panel.gameObject.SetActive(true);
+        panel.localScale = Vector3.one * 0.8f;
+        group.alpha = 0f;
+        panel.DOScale(1f, panelPopDuration).SetEase(Ease.OutBack).SetUpdate(true);
+        group.DOFade(1f, panelPopDuration * 0.8f).SetUpdate(true);
+    }
+
+    // The panel closes a bit faster than it opens
+    private void ClosePanel(RectTransform panel)
+    {
+        CanvasGroup group = GetGroup(panel);
+        panel.DOKill();
+        group.DOKill();
+        panel.DOScale(0.8f, panelPopDuration * 0.7f).SetEase(Ease.InBack).SetUpdate(true);
+        group.DOFade(0f, panelPopDuration * 0.7f).SetUpdate(true)
+            .OnComplete(() => panel.gameObject.SetActive(false));
     }
 }

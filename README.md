@@ -34,7 +34,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
   - *Monument Valley:* I took the idea of one object in the middle and the pastel colors.
   - *A Little to the Left:* I took the calm and simple menus.
   - *Unpacking:* I took the small sounds and animations for every action.
-- **How the UI helps the player:** the bar at the top shows how many stickers are left. The timer and the hearts are on the top left. The score is on the top right. Stickers under another sticker are darker, so the player knows they can't peel them yet.
+- **How the UI helps the player:** the bar at the top shows how many stickers are left. The timer and the hearts are on the top left. The score is on the top right. Stickers under another sticker look the same as the others, because finding the sticker on top is the puzzle. Only the tutorial will show a hint.
 
 ## 5. Style Guide
 
@@ -71,11 +71,12 @@ Update the Status column as you work.
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
 | 1 | Splash | Logo, tagline, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | Done |
-| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
-| 4 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
-| 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
-| 6 | Game Over / Win | Result, stars, score, Restart, Main Menu | Game, Main Menu | Wireframed |
+| 2 | Main Menu | Title, Play, Settings, Quit | Level Select, Settings | Done |
+| 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
+| 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
+| 5 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
+| 6 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
+| 7 | Game Over / Win | Result, stars, score, Restart, Main Menu | Game, Main Menu | Wireframed |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -92,10 +93,12 @@ At least 5 different effects across the project.
 | 5 | Splash screen | Fades out, then the Main Menu opens | Bar is full | DOFade | Done |
 | 6 | Settings panel | Pops in and fades in, closes faster | Open / close | DOScale, DOFade | Done |
 | 7 | Music checkmark | Pops in | Music turned on | DOScale | Done |
-| 8 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
-| 9 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
-| 10 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
-| 11 | Win stars | Pop in one by one | Win | DOScale | Planned |
+| 8 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
+| 9 | Locked level card | Shakes | Click | DOShakeRotation | Done |
+| 10 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
+| 11 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
+| 12 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
+| 13 | Win stars | Pop in one by one | Win | DOScale | Planned |
 
 ## 9. Playtest
 
