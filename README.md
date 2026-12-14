@@ -42,7 +42,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 |---|---|
 | Font(s) | Sniglet (titles, with a dark outline and a shadow), Nunito (buttons and text) |
 | Colours | #FFF7EC cream (background), #FF7AA8 pink (Play button, hearts), #9D8CFF lavender (other buttons, panels), #FFD23F yellow (stars, score), #2B2550 dark blue (text) |
-| Button style | Rounded, 9-sliced, dark outline and a small 3D bottom edge |
+| Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. |
 | Reference resolution | 1920 × 1080, Match 0.5 |
 
 I use dark blue for all the text, because white text is hard to read on pink and lavender.
@@ -90,18 +90,19 @@ At least 5 different effects across the project.
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|---|---|---|---|---|
 | 1 | Main Menu buttons | Punch scale and a click sound | Click | DOPunchScale | Done |
-| 2 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
-| 3 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
-| 4 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |
-| 5 | Splash screen | Fades out, then the Main Menu opens | Bar is full | DOFade | Done |
-| 6 | Settings panel | Pops in and fades in, closes faster | Open / close | DOScale, DOFade | Done |
-| 7 | Music checkmark | Pops in | Music turned on | DOScale | Done |
-| 8 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
-| 9 | Locked level card | Shakes | Click | DOShakeRotation | Done |
-| 10 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
-| 11 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
-| 12 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
-| 13 | Win stars | Pop in one by one | Win | DOScale | Planned |
+| 2 | All buttons | The key sinks into its frame, then springs back up | Press / release | DOAnchorPos | Done |
+| 3 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
+| 4 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
+| 5 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |
+| 6 | Splash screen | Fades out, then the Main Menu opens | Bar is full | DOFade | Done |
+| 7 | Settings panel | Pops in and fades in, closes faster | Open / close | DOScale, DOFade | Done |
+| 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
+| 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
+| 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
+| 11 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
+| 12 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
+| 13 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
+| 14 | Win stars | Pop in one by one | Win | DOScale | Planned |
 
 ## 9. Playtest
 
