@@ -70,9 +70,9 @@ Update the Status column as you work.
 
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
-| 1 | Splash | Logo, loading bar | Main Menu (auto) | In Unity |
-| 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | In Unity |
-| 3 | Settings | Volume slider, music toggle, sound effects slider, quality dropdown, Back | Main Menu / Pause | Wireframed |
+| 1 | Splash | Logo, tagline, loading bar | Main Menu (auto) | Done |
+| 2 | Main Menu | Title, Play, Settings, Quit | Game, Settings | Done |
+| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 4 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
 | 5 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
 | 6 | Game Over / Win | Result, stars, score, Restart, Main Menu | Game, Main Menu | Wireframed |
@@ -85,14 +85,17 @@ At least 5 different effects across the project.
 
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|---|---|---|---|---|
-| 1 | Main Menu buttons | Punch scale | Click | DOPunchScale | Done |
+| 1 | Main Menu buttons | Punch scale and a click sound | Click | DOPunchScale | Done |
 | 2 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
-| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Done |
-| 4 | Settings panel | Pop in and fade | Open / close | DOScale, DOFade | Done |
-| 5 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
-| 6 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
-| 7 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
-| 8 | Win stars | Pop in one by one | Win | DOScale | Planned |
+| 3 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
+| 4 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |
+| 5 | Splash screen | Fades out, then the Main Menu opens | Bar is full | DOFade | Done |
+| 6 | Settings panel | Pops in and fades in, closes faster | Open / close | DOScale, DOFade | Done |
+| 7 | Music checkmark | Pops in | Music turned on | DOScale | Done |
+| 8 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
+| 9 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
+| 10 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
+| 11 | Win stars | Pop in one by one | Win | DOScale | Planned |
 
 ## 9. Playtest
 

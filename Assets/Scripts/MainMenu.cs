@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Connects the main menu buttons.
-/// Play loads the game, Settings pops the settings panel in, Close (X) hides it again
+/// Play loads the game, Settings pops the settings panel in, Back hides it again
 /// and Quit exits the game.
 /// </summary>
 public class MainMenu : MonoBehaviour
@@ -14,7 +14,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button playButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button quitButton;
-    [SerializeField] private Button closeSettingsButton;
+    [SerializeField] private Button backButton;
 
     [Header("Settings panel")]
     [SerializeField] private RectTransform settingsPanel;
@@ -41,7 +41,7 @@ public class MainMenu : MonoBehaviour
     {
         playButton.onClick.AddListener(PlayGame);
         settingsButton.onClick.AddListener(OpenSettings);
-        closeSettingsButton.onClick.AddListener(CloseSettings);
+        backButton.onClick.AddListener(CloseSettings);
         quitButton.onClick.AddListener(QuitGame);
     }
 
@@ -49,7 +49,7 @@ public class MainMenu : MonoBehaviour
     {
         playButton.onClick.RemoveListener(PlayGame);
         settingsButton.onClick.RemoveListener(OpenSettings);
-        closeSettingsButton.onClick.RemoveListener(CloseSettings);
+        backButton.onClick.RemoveListener(CloseSettings);
         quitButton.onClick.RemoveListener(QuitGame);
     }
 

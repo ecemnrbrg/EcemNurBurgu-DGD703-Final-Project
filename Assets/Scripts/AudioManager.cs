@@ -1,0 +1,62 @@
+using UnityEngine;
+
+/// <summary>
+/// Plays the background music and the button click sound.
+/// It is in the Splash scene and stays alive in every scene after it.
+/// The volume and music on/off are saved with PlayerPrefs.
+/// </summary>
+public class AudioManager : MonoBehaviour
+{
+    public const string VolumeKey = "Volume";
+    public const string MusicKey = "MusicOn";
+
+    public static AudioManager Instance { get; private set; }
+
+    [SerializeField] private AudioClip musicClip;
+    [SerializeField] private AudioClip clickClip;
+    [SerializeField, Range(0f, 1f)] private float musicVolume = 0.5f;
+    [SerializeField, Range(0f, 1f)] private float clickVolume = 0.8f;
+
+    private AudioSource musicSource;
+    private AudioSource sfxSource;
+
+    private void Awake()
+    {
+        // Only one AudioManager can live at a time
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        musicSource = gameObject.AddComponent<AudioSource>();
+        musicSource.clip = musicClip;
+        musicSource.loop = true;
+        musicSource.playOnAwake = false;
+        musicSource.volume = musicVolume;
+
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+        sfxSource.volume = clickVolume;
+
+        // Load the saved settings
+        AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
+        musicSource.mute = PlayerPrefs.GetInt(MusicKey, 1) == 0;
+        musicSource.Play();
+    }
+
+    public void SetMusicOn(bool on)
+    {
+        musicSource.mute = !on;
+    }
+
+    public void PlayClick()
+    {
+        if (clickClip != null)
+        {
+            sfxSource.PlayOneShot(clickClip);
+        }
+    }
+}
