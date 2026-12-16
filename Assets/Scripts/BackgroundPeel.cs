@@ -1,0 +1,139 @@
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// The main menu background is one big sticker (a colour with a white sticker border)
+/// with its bottom right corner peeled up. Clicking the corner peels the whole sticker off
+/// and shows the next sticker under it, then the new sticker lifts its corner again.
+/// Nothing is peeled until the player clicks; the corner only moves a little to invite a click.
+/// </summary>
+public class BackgroundPeel : MonoBehaviour
+{
+    [SerializeField] private RectTransform area;      // the full screen
+    [SerializeField] private RectTransform topMask;   // keeps the part of the top sticker that is not peeled yet
+    [SerializeField] private Image topLayer;          // the white sticker on top
+    [SerializeField] private Image topColour;         // its colour inside the white border
+    [SerializeField] private Image topDots;           // polka dots on it
+    [SerializeField] private Image nextColour;        // the colour of the sticker under it
+    [SerializeField] private Image nextDots;
+    [SerializeField] private RectTransform flap;      // the back of the peeled corner
+    [SerializeField] private Button peelButton;
+    [SerializeField] private Color[] colours;
+    [SerializeField] private float cornerSize = 95f;
+    [SerializeField] private float peelDuration = 0.8f;
+
+    private static readonly Vector2 Direction = new Vector2(-1f, 1f).normalized; // from the corner to the screen
+    private const float FlapSpriteScale = 560f / 512f;                           // the flap sprite has room for its shadow
+
+    private float peel;           // how far the fold line is from the corner
+    private int topIndex;
+    private bool isPeeling;
+
+    private void OnEnable()
+    {
+        peelButton.onClick.AddListener(Peel);
+    }
+
+    private void OnDisable()
+    {
+        peelButton.onClick.RemoveListener(Peel);
+        DOTween.Kill(this);
+    }
+
+    private void Start()
+    {
+        ApplyColours();
+        LiftCorner();
+    }
+
+    private void LateUpdate()
+    {
+        Rect screen = area.rect;
+        Vector2 corner = new Vector2(screen.xMax, screen.yMin);
+
+        // Fold line: the mask starts there, so the peeled part of the top sticker is hidden
+        float big = (screen.width + screen.height) * 3f;
+        topMask.anchoredPosition = corner + Direction * peel;
+        topMask.localRotation = Quaternion.Euler(0f, 0f, 135f);
+        topMask.sizeDelta = new Vector2(big, big);
+
+        // The top sticker itself never moves
+        RectTransform top = topLayer.rectTransform;
+        top.position = area.position;
+        top.rotation = area.rotation;
+        top.sizeDelta = screen.size;
+
+        // The back of the peeled part folds over the sticker
+        float side = Mathf.Sqrt(2f) * peel * FlapSpriteScale;
+        flap.anchoredPosition = corner;
+        flap.sizeDelta = new Vector2(side, side);
+    }
+
+    public void Peel()
+    {
+        if (isPeeling)
+        {
+            return;
+        }
+        isPeeling = true;
+        DOTween.Kill(this);
+
+        Rect screen = area.rect;
+        float toFarCorner = Vector2.Dot(new Vector2(-screen.width, screen.height), Direction);
+        DOTween.To(() => peel, value => peel = value, toFarCorner + 60f, peelDuration)
+            .SetEase(Ease.InCubic)
+            .SetUpdate(true)
+            .SetTarget(this)
+            .OnComplete(NextSticker);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayPeel();
+        }
+    }
+
+    private void NextSticker()
+    {
+        topIndex = (topIndex + 1) % colours.Length;
+        ApplyColours();
+        peel = 0f;
+        isPeeling = false;
+        LiftCorner();
+    }
+
+    private void LiftCorner()
+    {
+        DOTween.To(() => peel, value => peel = value, cornerSize, 0.5f)
+            .SetEase(Ease.OutBack)
+            .SetUpdate(true)
+            .SetTarget(this)
+            .OnComplete(WiggleCorner);
+    }
+
+    // The corner moves a little up and down, so the player wants to peel it
+    private void WiggleCorner()
+    {
+        DOTween.To(() => peel, value => peel = value, cornerSize * 1.25f, 1.2f)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetUpdate(true)
+            .SetTarget(this);
+    }
+
+    private void ApplyColours()
+    {
+        Color top = colours[topIndex];
+        Color next = colours[(topIndex + 1) % colours.Length];
+        topColour.color = top;
+        nextColour.color = next;
+        topDots.color = DotColour(top);
+        nextDots.color = DotColour(next);
+    }
+
+    // The dots are a little darker than the sticker colour
+    private static Color DotColour(Color colour)
+    {
+        return new Color(colour.r * 0.9f, colour.g * 0.9f, colour.b * 0.9f, 1f);
+    }
+}

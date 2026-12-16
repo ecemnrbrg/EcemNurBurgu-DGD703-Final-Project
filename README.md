@@ -74,7 +74,7 @@ Update the Status column as you work.
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
 | 1 | Splash | Logo, tagline, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, Play, Settings, Quit | Level Select, Settings | Done |
+| 2 | Main Menu | Title, Play, Settings, Quit, a background you can peel | Level Select, Settings | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 5 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
@@ -99,10 +99,11 @@ At least 5 different effects across the project.
 | 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
-| 11 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
-| 12 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
-| 13 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
-| 14 | Win stars | Pop in one by one | Win | DOScale | Planned |
+| 11 | Main Menu background | The background is a big polka dot sticker with a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out | Click on the corner | DOTween.To | Done |
+| 12 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
+| 13 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
+| 14 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
+| 15 | Win stars | Pop in one by one | Win | DOScale | Planned |
 
 ## 9. Playtest
 

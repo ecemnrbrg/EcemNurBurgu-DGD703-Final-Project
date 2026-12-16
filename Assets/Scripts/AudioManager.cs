@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Plays the background music and the button click sound.
+/// Plays the background music, the button click sound and the peel sound.
 /// It is in the Splash scene and stays alive in every scene after it.
 /// The volume and music on/off are saved with PlayerPrefs.
 /// </summary>
@@ -14,6 +14,7 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField] private AudioClip musicClip;
     [SerializeField] private AudioClip clickClip;
+    [SerializeField] private AudioClip peelClip;
     [SerializeField, Range(0f, 1f)] private float musicVolume = 0.5f;
     [SerializeField, Range(0f, 1f)] private float clickVolume = 0.8f;
 
@@ -57,6 +58,14 @@ public class AudioManager : MonoBehaviour
         if (clickClip != null)
         {
             sfxSource.PlayOneShot(clickClip);
+        }
+    }
+
+    public void PlayPeel()
+    {
+        if (peelClip != null)
+        {
+            sfxSource.PlayOneShot(peelClip);
         }
     }
 }
