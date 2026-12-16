@@ -89,8 +89,8 @@ At least 5 different effects across the project.
 
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|---|---|---|---|---|
-| 1 | Main Menu buttons | Punch scale and a click sound | Click | DOPunchScale | Done |
-| 2 | All buttons | The key sinks into its frame, then springs back up | Press / release | DOAnchorPos | Done |
+| 1 | Main Menu buttons | Punch scale | Click | DOPunchScale | Done |
+| 2 | All buttons | The key sinks into its frame with a click sound, then springs back up | Press / release | DOAnchorPos | Done |
 | 3 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
 | 4 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
 | 5 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |

@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Gives a button a quick "punch" (a springy scale bounce) and a click sound every time it is clicked.
+/// Buttons with a PressableButton already click when the key goes down, so they don't click again here.
 /// Add it to any GameObject that has a Button component.
 /// </summary>
 [RequireComponent(typeof(Button))]
@@ -16,11 +17,13 @@ public class ButtonPunch : MonoBehaviour
 
     private Button button;
     private Vector3 startScale;
+    private bool clicksOnPress;
 
     private void Awake()
     {
         button = GetComponent<Button>();
         startScale = transform.localScale;
+        clicksOnPress = GetComponent<PressableButton>() != null;
     }
 
     private void OnEnable()
@@ -43,7 +46,7 @@ public class ButtonPunch : MonoBehaviour
         transform.DOPunchScale(Vector3.one * punchStrength, duration, vibrato, elasticity)
             .SetUpdate(true); // keeps working while the game is paused (Time.timeScale = 0)
 
-        if (AudioManager.Instance != null)
+        if (!clicksOnPress && AudioManager.Instance != null)
         {
             AudioManager.Instance.PlayClick();
         }
