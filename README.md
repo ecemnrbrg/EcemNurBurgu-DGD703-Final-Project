@@ -43,7 +43,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 | Font(s) | Sniglet (titles), Nunito (buttons and text). The Main Menu title is a sticker: Sniglet letters with a dark outline, a white sticker border and a soft shadow |
 | Colours | #FFF7EC cream (panels), #FF7AA8 pink (hearts), #9D8CFF lavender (panels), #FFD23F yellow (stars, score), #F2495C red and #1DB58F green (Christmas theme), #2B2550 dark blue (text). The title and the Main Menu buttons use these colours and change with the menu theme |
 | Backgrounds | Soft pastel colour gradients with white polka dots. Every sticker colour has its own gradient: Christmas (rose and mint), pink (pink, lilac and peach), lavender (baby blue, lavender and pink), yellow (butter, peach and lime) |
-| Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. |
+| Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. Play is the one big main button, Settings and Quit are square icon buttons (a gear and a power sign) in the top corners, and every button has a soft shadow |
 | Menu themes | Every background colour has its own theme. Cream: red Play, green buttons (Christmas). Pink: lavender Play, pink buttons. Lavender: yellow Play, lavender buttons. Yellow: pink Play, yellow buttons. The Play button always has the colour that stands out most from the background, so it is the first thing you see |
 | Reference resolution | 1920 × 1080, Match 0.5 |
 
@@ -76,7 +76,7 @@ Update the Status column as you work.
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
 | 1 | Splash | Pink polka dot sticker background, logo, tagline, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, Play, Settings, Quit, a background you can peel | Level Select, Settings | Done |
+| 2 | Main Menu | Title, one big Play button, Settings and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 5 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
@@ -101,12 +101,13 @@ At least 5 different effects across the project.
 | 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
-| 11 | Main Menu background | The background is a big polka dot sticker with a soft colour gradient, a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers (Christmas stickers on the cream one) | Click on the corner | DOTween.To | Done |
-| 12 | Main Menu theme | The title fades to the new colours and the buttons pop into their new colours one by one | A new colour comes out | DOVirtual.Float, DOPunchScale | Done |
-| 13 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
-| 14 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
-| 15 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
-| 16 | Win stars | Pop in one by one | Win | DOScale | Planned |
+| 11 | Main Menu background | The background is a big polka dot sticker with a soft colour gradient, a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers with soft shadows (Christmas stickers on the first one) | Click on the corner | DOTween.To | Done |
+| 12 | Main Menu theme | The title fades to the new colours and the buttons pop into their new colours one by one | A new colour comes out | DOColor, DOPunchScale | Done |
+| 13 | Gift box | Floats up and down, its shadow gets a little smaller when it goes up, and sparkles twinkle around it | Always (loop) | DOAnchorPosY, DOScale, Sequence | Done |
+| 14 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
+| 15 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
+| 16 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
+| 17 | Win stars | Pop in one by one | Win | DOScale | Planned |
 
 ## 9. Playtest
 
