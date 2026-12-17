@@ -53,7 +53,11 @@ public static class GameFontSetup
         foreach (EditorBuildSettingsScene buildScene in EditorBuildSettings.scenes)
         {
             Scene scene = EditorSceneManager.OpenScene(buildScene.path, OpenSceneMode.Single);
-            TMP_Text[] texts = Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            List<TMP_Text> texts = new List<TMP_Text>();
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                texts.AddRange(root.GetComponentsInChildren<TMP_Text>(true)); // true = inactive objects too
+            }
             foreach (TMP_Text text in texts)
             {
                 Undo.RecordObject(text, "Use game fonts");
