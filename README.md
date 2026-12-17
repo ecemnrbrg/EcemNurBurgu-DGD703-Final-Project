@@ -60,7 +60,6 @@ Assets/
   Prefabs/
   Audio/
   Plugins/   DOTween
-  Editor/    Peel Party menu (Use Game Fonts)
 ```
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
