@@ -56,6 +56,7 @@ Assets/
   Scenes/    Splash, MainMenu, Game
   Scripts/
   Art/UI/
+  Art/Stickers/  Little stickers for the menu backgrounds
   Fonts/     Sniglet, Nunito
   Prefabs/
   Audio/
@@ -98,7 +99,7 @@ At least 5 different effects across the project.
 | 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
-| 11 | Main Menu background | The background is a big polka dot sticker with a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out | Click on the corner | DOTween.To | Done |
+| 11 | Main Menu background | The background is a big polka dot sticker with a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers (Christmas stickers on the cream one) | Click on the corner | DOTween.To | Done |
 | 12 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
 | 13 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
 | 14 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |

@@ -21,6 +21,8 @@ public class BackgroundPeel : MonoBehaviour
     [SerializeField] private Button peelButton;
     [SerializeField] private Color[] colours;
     [SerializeField] private Color[] dotColours;      // one for each colour (white dots, darker dots on cream)
+    [SerializeField] private GameObject[] topDecorations;   // the little stickers of each colour (Christmas ones on cream)
+    [SerializeField] private GameObject[] nextDecorations;
     [SerializeField] private float cornerSize = 95f;
     [SerializeField] private float peelDuration = 0.8f;
 
@@ -129,6 +131,24 @@ public class BackgroundPeel : MonoBehaviour
         nextColour.color = colours[next];
         topDots.color = DotColour(topIndex);
         nextDots.color = DotColour(next);
+        ShowDecorations(topDecorations, topIndex);
+        ShowDecorations(nextDecorations, next);
+    }
+
+    // Only the stickers of the sticker's own colour are shown
+    private static void ShowDecorations(GameObject[] decorations, int index)
+    {
+        if (decorations == null)
+        {
+            return;
+        }
+        for (int i = 0; i < decorations.Length; i++)
+        {
+            if (decorations[i] != null)
+            {
+                decorations[i].SetActive(i == index);
+            }
+        }
     }
 
     // Each colour has its own dot colour; without one, the dots are a little darker than the sticker
