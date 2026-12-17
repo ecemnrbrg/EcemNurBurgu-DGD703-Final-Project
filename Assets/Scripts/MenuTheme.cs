@@ -1,12 +1,11 @@
 using System;
 using DG.Tweening;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
 /// Every background colour of the main menu has its own theme: the colours of the two title words
-/// and of the buttons. When a sticker is peeled off, the title fades to the new colours and the
+/// and of the buttons. When a sticker is peeled off, the title words fade to the new colours and the
 /// buttons pop into theirs, one after another.
 /// The Play button always gets the colour that stands out most from the background.
 /// </summary>
@@ -41,17 +40,13 @@ public class MenuTheme : MonoBehaviour
     }
 
     [SerializeField] private BackgroundPeel background;
-    [SerializeField] private TMP_Text title;
-    [SerializeField] private string firstWord = "PEEL";
-    [SerializeField] private string secondWord = "PARTY";
+    [SerializeField] private Graphic firstWord;    // the colour layer of "PEEL" in the title sticker
+    [SerializeField] private Graphic secondWord;   // the colour layer of "PARTY"
     [SerializeField] private ThemedButton[] buttons;
     [SerializeField] private Theme[] themes;   // one for each background colour, in the same order
     [SerializeField] private float titleFadeDuration = 0.4f;
     [SerializeField] private float buttonPopDelay = 0.07f;
     [SerializeField] private float buttonPopStrength = 0.12f;
-
-    private Color firstColour;
-    private Color secondColour;
 
     private void OnEnable()
     {
@@ -89,21 +84,8 @@ public class MenuTheme : MonoBehaviour
         Theme theme = themes[colourIndex % themes.Length];
         DOTween.Kill(this, true);   // finish a change that is still running first
 
-        if (animate)
-        {
-            Color fromFirst = firstColour;
-            Color fromSecond = secondColour;
-            DOVirtual.Float(0f, 1f, titleFadeDuration, t => SetTitle(
-                    Color.Lerp(fromFirst, theme.firstWordColour, t),
-                    Color.Lerp(fromSecond, theme.secondWordColour, t)))
-                .SetEase(Ease.OutQuad)
-                .SetUpdate(true)
-                .SetTarget(this);
-        }
-        else
-        {
-            SetTitle(theme.firstWordColour, theme.secondWordColour);
-        }
+        SetWordColour(firstWord, theme.firstWordColour, animate);
+        SetWordColour(secondWord, theme.secondWordColour, animate);
 
         if (buttons == null)
         {
@@ -157,14 +139,22 @@ public class MenuTheme : MonoBehaviour
         }
     }
 
-    private void SetTitle(Color first, Color second)
+    private void SetWordColour(Graphic word, Color colour, bool animate)
     {
-        firstColour = first;
-        secondColour = second;
-        if (title != null)
+        if (word == null)
         {
-            title.text = $"<color=#{ColorUtility.ToHtmlStringRGB(first)}>{firstWord}</color> " +
-                         $"<color=#{ColorUtility.ToHtmlStringRGB(second)}>{secondWord}</color>";
+            return;
+        }
+        if (animate)
+        {
+            word.DOColor(colour, titleFadeDuration)
+                .SetEase(Ease.OutQuad)
+                .SetUpdate(true)
+                .SetTarget(this);
+        }
+        else
+        {
+            word.color = colour;
         }
     }
 }

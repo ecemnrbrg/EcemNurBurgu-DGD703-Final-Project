@@ -40,7 +40,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 
 | | |
 |---|---|
-| Font(s) | Sniglet (titles, with a dark outline and a shadow), Nunito (buttons and text) |
+| Font(s) | Sniglet (titles), Nunito (buttons and text). The Main Menu title is a sticker: Sniglet letters with a dark outline, a white sticker border and a soft shadow |
 | Colours | #FFF7EC cream (background), #FF7AA8 pink (hearts), #9D8CFF lavender (panels), #FFD23F yellow (stars, score), #F2495C red and #1DB58F green (Christmas theme), #2B2550 dark blue (text). The title and the Main Menu buttons use these colours and change with the menu theme |
 | Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. |
 | Menu themes | Every background colour has its own theme. Cream: red Play, green buttons (Christmas). Pink: lavender Play, pink buttons. Lavender: yellow Play, lavender buttons. Yellow: pink Play, yellow buttons. The Play button always has the colour that stands out most from the background, so it is the first thing you see |
