@@ -9115,6 +9115,11 @@ MonoBehaviour:
   - {r: 1, g: 0.85098, b: 0.901961, a: 1}
   - {r: 0.894118, g: 0.870588, b: 1, a: 1}
   - {r: 1, g: 0.941176, b: 0.721569, a: 1}
+  dotColours:
+  - {r: 0.9, g: 0.871765, b: 0.832941, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 0.804706, g: 0.783529, b: 0.9, a: 1}
+  - {r: 0.9, g: 0.847059, b: 0.649412, a: 1}
   cornerSize: 95
   peelDuration: 0.8
 --- !u!1 &900386069
@@ -9623,7 +9628,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9, g: 0.765882, b: 0.811765, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

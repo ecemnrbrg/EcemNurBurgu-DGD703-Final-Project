@@ -20,6 +20,7 @@ public class BackgroundPeel : MonoBehaviour
     [SerializeField] private RectTransform flap;      // the back of the peeled corner
     [SerializeField] private Button peelButton;
     [SerializeField] private Color[] colours;
+    [SerializeField] private Color[] dotColours;      // one for each colour (white dots on pink)
     [SerializeField] private float cornerSize = 95f;
     [SerializeField] private float peelDuration = 0.8f;
 
@@ -123,17 +124,21 @@ public class BackgroundPeel : MonoBehaviour
 
     private void ApplyColours()
     {
-        Color top = colours[topIndex];
-        Color next = colours[(topIndex + 1) % colours.Length];
-        topColour.color = top;
-        nextColour.color = next;
-        topDots.color = DotColour(top);
+        int next = (topIndex + 1) % colours.Length;
+        topColour.color = colours[topIndex];
+        nextColour.color = colours[next];
+        topDots.color = DotColour(topIndex);
         nextDots.color = DotColour(next);
     }
 
-    // The dots are a little darker than the sticker colour
-    private static Color DotColour(Color colour)
+    // Each colour has its own dot colour; without one, the dots are a little darker than the sticker
+    private Color DotColour(int index)
     {
+        if (dotColours != null && index < dotColours.Length)
+        {
+            return dotColours[index];
+        }
+        Color colour = colours[index];
         return new Color(colour.r * 0.9f, colour.g * 0.9f, colour.b * 0.9f, 1f);
     }
 }

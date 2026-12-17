@@ -9,7 +9,7 @@ using UnityEngine.UI;
 /// 1. The logo scales up and fades in, then the tagline fades in.
 /// 2. The loading bar fills from empty to full.
 /// 3. When the bar is full, the bar and the logo punch and the text says READY!
-/// 4. The screen fades out and the main menu opens by itself.
+/// 4. The screen fades out into the cream sticker of the main menu, and the main menu opens by itself.
 /// </summary>
 public class SplashLoader : MonoBehaviour
 {
@@ -28,7 +28,7 @@ public class SplashLoader : MonoBehaviour
     [SerializeField] private float punchDuration = 0.35f;
 
     [Header("Fade out")]
-    [SerializeField] private Image fadeOverlay;
+    [SerializeField] private CanvasGroup fadeOverlay;   // looks like the first main menu background
     [SerializeField] private float fadeOutDuration = 0.5f;
     [SerializeField] private string nextSceneName = "MainMenu";
 
@@ -39,9 +39,7 @@ public class SplashLoader : MonoBehaviour
         logoGroup.alpha = 0f;
         taglineGroup.alpha = 0f;
         loadingBarFill.fillAmount = 0f;
-        Color clear = fadeOverlay.color;
-        clear.a = 0f;
-        fadeOverlay.color = clear;
+        fadeOverlay.alpha = 0f;
     }
 
     private void Start()

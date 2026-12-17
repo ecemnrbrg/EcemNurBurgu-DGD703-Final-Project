@@ -73,7 +73,7 @@ Update the Status column as you work.
 
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
-| 1 | Splash | Logo, tagline, loading bar | Main Menu (auto) | Done |
+| 1 | Splash | Pink polka dot sticker background, logo, tagline, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, Play, Settings, Quit, a background you can peel | Level Select, Settings | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
@@ -94,7 +94,7 @@ At least 5 different effects across the project.
 | 3 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
 | 4 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
 | 5 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |
-| 6 | Splash screen | Fades out, then the Main Menu opens | Bar is full | DOFade | Done |
+| 6 | Splash screen | Fades into the cream sticker of the Main Menu, then the Main Menu opens | Bar is full | DOFade | Done |
 | 7 | Settings panel | Pops in and fades in, closes faster | Open / close | DOScale, DOFade | Done |
 | 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
