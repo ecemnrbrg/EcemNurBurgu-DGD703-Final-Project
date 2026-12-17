@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,6 +29,12 @@ public class BackgroundPeel : MonoBehaviour
 
     private static readonly Vector2 Direction = new Vector2(-1f, 1f).normalized; // from the corner to the screen
     private const float FlapSpriteScale = 560f / 512f;                           // the flap sprite has room for its shadow
+
+    /// <summary>The colour of the sticker that is on top now.</summary>
+    public int CurrentColour => topIndex;
+
+    /// <summary>Sent with the new colour every time a sticker is peeled off.</summary>
+    public event Action<int> StickerChanged;
 
     private float peel;           // how far the fold line is from the corner
     private int topIndex;
@@ -103,6 +110,7 @@ public class BackgroundPeel : MonoBehaviour
         peel = 0f;
         isPeeling = false;
         LiftCorner();
+        StickerChanged?.Invoke(topIndex);
     }
 
     private void LiftCorner()

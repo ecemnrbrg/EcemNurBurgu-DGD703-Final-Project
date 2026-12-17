@@ -2611,7 +2611,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <color=#FF7AA8>PEEL</color> <color=#9D8CFF>PARTY</color>
+  m_text: <color=#F2495C>PEEL</color> <color=#1DB58F>PARTY</color>
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 315fe1e2c3b3a08488b3a90a8662b082, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 34f011a015fc6784ca6db33ae203e8ea, type: 2}
@@ -3656,7 +3656,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a6f571c7c390132d3586515fd4c45174, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0f6f5102787f6413fdc37f26cf471880, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3881,7 +3881,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 04d217acda25a234cdddd8378e32eef6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c2e22cf417b9ef9bc818f65adb3afecc, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3949,6 +3949,7 @@ GameObject:
   - component: {fileID: 799167732}
   - component: {fileID: 1223602707}
   - component: {fileID: 327399875}
+  - component: {fileID: 972922870}
   m_Layer: 5
   m_Name: MainMenuCanvas
   m_TagString: Untagged
@@ -4962,7 +4963,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c057544ed4b75256a6ac56cde1945738, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2a3d175eb6aaa3f98048ceecc6bbd8ef, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6103,7 +6104,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 149ef2afcacf6649130d10c9be5927f5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b4c3206dd0d98b245bd9f9059c0ec9f9, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6222,7 +6223,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 611437f957b6feb77fe3aabfb85c885f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e2149c76fb8fbad0e6e6381dc0c873c2, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6630,7 +6631,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c057544ed4b75256a6ac56cde1945738, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2a3d175eb6aaa3f98048ceecc6bbd8ef, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6680,7 +6681,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 04d217acda25a234cdddd8378e32eef6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c2e22cf417b9ef9bc818f65adb3afecc, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8454,7 +8455,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a6f571c7c390132d3586515fd4c45174, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0f6f5102787f6413fdc37f26cf471880, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9526,7 +9527,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5af05b3a111daf6cac427a96d291a37b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bbde0257f9d0463f12f6aa738dbe3638, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -15451,6 +15452,86 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &972922870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799167731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b036cc160547ab391d7456f2c4b6cdc6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MenuTheme
+  background: {fileID: 1483256085}
+  title: {fileID: 560637710}
+  firstWord: PEEL
+  secondWord: PARTY
+  buttons:
+  - button: {fileID: 1057966269}
+    frame: {fileID: 1057966271}
+    key: {fileID: 1949011620}
+    front: {fileID: 1084091825}
+    isMain: 1
+  - button: {fileID: 1574870584}
+    frame: {fileID: 1574870586}
+    key: {fileID: 1179498814}
+    front: {fileID: 778025726}
+    isMain: 0
+  - button: {fileID: 726759222}
+    frame: {fileID: 726759224}
+    key: {fileID: 940014513}
+    front: {fileID: 1192501341}
+    isMain: 0
+  themes:
+  - name: Christmas
+    firstWordColour: {r: 0.9490196, g: 0.2862745, b: 0.3607843, a: 1}
+    secondWordColour: {r: 0.1137255, g: 0.7098039, b: 0.5607843, a: 1}
+    mainButton:
+      frame: {fileID: 21300000, guid: b4c3206dd0d98b245bd9f9059c0ec9f9, type: 3}
+      key: {fileID: 21300000, guid: bbde0257f9d0463f12f6aa738dbe3638, type: 3}
+      front: {fileID: 21300000, guid: e2149c76fb8fbad0e6e6381dc0c873c2, type: 3}
+    otherButtons:
+      frame: {fileID: 21300000, guid: 0f6f5102787f6413fdc37f26cf471880, type: 3}
+      key: {fileID: 21300000, guid: 2a3d175eb6aaa3f98048ceecc6bbd8ef, type: 3}
+      front: {fileID: 21300000, guid: c2e22cf417b9ef9bc818f65adb3afecc, type: 3}
+  - name: Pink
+    firstWordColour: {r: 0.6156863, g: 0.5490196, b: 1, a: 1}
+    secondWordColour: {r: 1, g: 0.4784314, b: 0.6588235, a: 1}
+    mainButton:
+      frame: {fileID: 21300000, guid: a6f571c7c390132d3586515fd4c45174, type: 3}
+      key: {fileID: 21300000, guid: c057544ed4b75256a6ac56cde1945738, type: 3}
+      front: {fileID: 21300000, guid: 04d217acda25a234cdddd8378e32eef6, type: 3}
+    otherButtons:
+      frame: {fileID: 21300000, guid: 149ef2afcacf6649130d10c9be5927f5, type: 3}
+      key: {fileID: 21300000, guid: 5af05b3a111daf6cac427a96d291a37b, type: 3}
+      front: {fileID: 21300000, guid: 611437f957b6feb77fe3aabfb85c885f, type: 3}
+  - name: Lavender
+    firstWordColour: {r: 1, g: 0.8235294, b: 0.2470588, a: 1}
+    secondWordColour: {r: 0.6156863, g: 0.5490196, b: 1, a: 1}
+    mainButton:
+      frame: {fileID: 21300000, guid: 005de9eb4b75972e09027dee7b36e953, type: 3}
+      key: {fileID: 21300000, guid: b7b40df1751538bc0b8d2aa65c69405c, type: 3}
+      front: {fileID: 21300000, guid: c771d2f491f1570af920a9e318f08ac3, type: 3}
+    otherButtons:
+      frame: {fileID: 21300000, guid: a6f571c7c390132d3586515fd4c45174, type: 3}
+      key: {fileID: 21300000, guid: c057544ed4b75256a6ac56cde1945738, type: 3}
+      front: {fileID: 21300000, guid: 04d217acda25a234cdddd8378e32eef6, type: 3}
+  - name: Yellow
+    firstWordColour: {r: 1, g: 0.4784314, b: 0.6588235, a: 1}
+    secondWordColour: {r: 1, g: 0.8235294, b: 0.2470588, a: 1}
+    mainButton:
+      frame: {fileID: 21300000, guid: 149ef2afcacf6649130d10c9be5927f5, type: 3}
+      key: {fileID: 21300000, guid: 5af05b3a111daf6cac427a96d291a37b, type: 3}
+      front: {fileID: 21300000, guid: 611437f957b6feb77fe3aabfb85c885f, type: 3}
+    otherButtons:
+      frame: {fileID: 21300000, guid: 005de9eb4b75972e09027dee7b36e953, type: 3}
+      key: {fileID: 21300000, guid: b7b40df1751538bc0b8d2aa65c69405c, type: 3}
+      front: {fileID: 21300000, guid: c771d2f491f1570af920a9e318f08ac3, type: 3}
+  titleFadeDuration: 0.4
+  buttonPopDelay: 0.07
+  buttonPopStrength: 0.12
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

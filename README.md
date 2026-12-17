@@ -41,8 +41,9 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 | | |
 |---|---|
 | Font(s) | Sniglet (titles, with a dark outline and a shadow), Nunito (buttons and text) |
-| Colours | #FFF7EC cream (background), #FF7AA8 pink (Play button, hearts), #9D8CFF lavender (other buttons, panels), #FFD23F yellow (stars, score), #2B2550 dark blue (text) |
+| Colours | #FFF7EC cream (background), #FF7AA8 pink (hearts), #9D8CFF lavender (panels), #FFD23F yellow (stars, score), #F2495C red and #1DB58F green (Christmas theme), #2B2550 dark blue (text). The title and the Main Menu buttons use these colours and change with the menu theme |
 | Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. |
+| Menu themes | Every background colour has its own theme. Cream: red Play, green buttons (Christmas). Pink: lavender Play, pink buttons. Lavender: yellow Play, lavender buttons. Yellow: pink Play, yellow buttons. The Play button always has the colour that stands out most from the background, so it is the first thing you see |
 | Reference resolution | 1920 × 1080, Match 0.5 |
 
 I use dark blue for all the text, because white text is hard to read on pink and lavender.
@@ -100,10 +101,11 @@ At least 5 different effects across the project.
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
 | 11 | Main Menu background | The background is a big polka dot sticker with a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers (Christmas stickers on the cream one) | Click on the corner | DOTween.To | Done |
-| 12 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
-| 13 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
-| 14 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
-| 15 | Win stars | Pop in one by one | Win | DOScale | Planned |
+| 12 | Main Menu theme | The title fades to the new colours and the buttons pop into their new colours one by one | A new colour comes out | DOVirtual.Float, DOPunchScale | Done |
+| 13 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
+| 14 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
+| 15 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
+| 16 | Win stars | Pop in one by one | Win | DOScale | Planned |
 
 ## 9. Playtest
 
