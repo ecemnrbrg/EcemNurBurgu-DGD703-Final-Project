@@ -20,7 +20,7 @@ public class BackgroundPeel : MonoBehaviour
     [SerializeField] private RectTransform flap;      // the back of the peeled corner
     [SerializeField] private Button peelButton;
     [SerializeField] private Color[] colours;
-    [SerializeField] private Color[] dotColours;      // one for each colour (white dots on pink)
+    [SerializeField] private Color[] dotColours;      // one for each colour (white dots, darker dots on cream)
     [SerializeField] private float cornerSize = 95f;
     [SerializeField] private float peelDuration = 0.8f;
 
