@@ -18,10 +18,13 @@ public class BackgroundPeel : MonoBehaviour
     [SerializeField] private Image topDots;           // polka dots on it
     [SerializeField] private Image nextColour;        // the colour of the sticker under it
     [SerializeField] private Image nextDots;
+    [SerializeField] private Image topGradient;       // the soft colour gradient on the top sticker
+    [SerializeField] private Image nextGradient;
     [SerializeField] private RectTransform flap;      // the back of the peeled corner
     [SerializeField] private Button peelButton;
     [SerializeField] private Color[] colours;
-    [SerializeField] private Color[] dotColours;      // one for each colour (white dots, darker dots on cream)
+    [SerializeField] private Color[] dotColours;      // one for each colour
+    [SerializeField] private Sprite[] gradients;      // one gradient for each colour (without one, the flat colour shows)
     [SerializeField] private GameObject[] topDecorations;   // the little stickers of each colour (Christmas ones on cream)
     [SerializeField] private GameObject[] nextDecorations;
     [SerializeField] private float cornerSize = 95f;
@@ -139,8 +142,24 @@ public class BackgroundPeel : MonoBehaviour
         nextColour.color = colours[next];
         topDots.color = DotColour(topIndex);
         nextDots.color = DotColour(next);
+        SetGradient(topGradient, topIndex);
+        SetGradient(nextGradient, next);
         ShowDecorations(topDecorations, topIndex);
         ShowDecorations(nextDecorations, next);
+    }
+
+    private void SetGradient(Image image, int index)
+    {
+        if (image == null)
+        {
+            return;
+        }
+        Sprite gradient = gradients != null && index < gradients.Length ? gradients[index] : null;
+        image.enabled = gradient != null;
+        if (gradient != null)
+        {
+            image.sprite = gradient;
+        }
     }
 
     // Only the stickers of the sticker's own colour are shown

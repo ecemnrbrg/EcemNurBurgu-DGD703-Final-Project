@@ -41,7 +41,8 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 | | |
 |---|---|
 | Font(s) | Sniglet (titles), Nunito (buttons and text). The Main Menu title is a sticker: Sniglet letters with a dark outline, a white sticker border and a soft shadow |
-| Colours | #FFF7EC cream (background), #FF7AA8 pink (hearts), #9D8CFF lavender (panels), #FFD23F yellow (stars, score), #F2495C red and #1DB58F green (Christmas theme), #2B2550 dark blue (text). The title and the Main Menu buttons use these colours and change with the menu theme |
+| Colours | #FFF7EC cream (panels), #FF7AA8 pink (hearts), #9D8CFF lavender (panels), #FFD23F yellow (stars, score), #F2495C red and #1DB58F green (Christmas theme), #2B2550 dark blue (text). The title and the Main Menu buttons use these colours and change with the menu theme |
+| Backgrounds | Soft pastel colour gradients with white polka dots. Every sticker colour has its own gradient: Christmas (rose and mint), pink (pink, lilac and peach), lavender (baby blue, lavender and pink), yellow (butter, peach and lime) |
 | Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. |
 | Menu themes | Every background colour has its own theme. Cream: red Play, green buttons (Christmas). Pink: lavender Play, pink buttons. Lavender: yellow Play, lavender buttons. Yellow: pink Play, yellow buttons. The Play button always has the colour that stands out most from the background, so it is the first thing you see |
 | Reference resolution | 1920 × 1080, Match 0.5 |
@@ -95,12 +96,12 @@ At least 5 different effects across the project.
 | 3 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
 | 4 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
 | 5 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |
-| 6 | Splash screen | Fades into the cream sticker of the Main Menu, then the Main Menu opens | Bar is full | DOFade | Done |
+| 6 | Splash screen | Fades into the first sticker of the Main Menu (the Christmas one), then the Main Menu opens | Bar is full | DOFade | Done |
 | 7 | Settings panel | Pops in and fades in, closes faster | Open / close | DOScale, DOFade | Done |
 | 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
-| 11 | Main Menu background | The background is a big polka dot sticker with a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers (Christmas stickers on the cream one) | Click on the corner | DOTween.To | Done |
+| 11 | Main Menu background | The background is a big polka dot sticker with a soft colour gradient, a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers (Christmas stickers on the cream one) | Click on the corner | DOTween.To | Done |
 | 12 | Main Menu theme | The title fades to the new colours and the buttons pop into their new colours one by one | A new colour comes out | DOVirtual.Float, DOPunchScale | Done |
 | 13 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
 | 14 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
