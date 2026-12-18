@@ -1,12 +1,12 @@
 using System;
-using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Every background colour of the main menu has its own theme: the colours of the two title words
-/// and of the buttons. When a sticker is peeled off, the title words fade to the new colours and the
-/// buttons pop into theirs, one after another.
+/// Every background sticker (page) of the main menu has its own theme: the colours of the two title
+/// words and of the buttons. The title and the buttons are on the page, so when you peel the page they
+/// peel off with it. The page under it has its own copy of them in the next theme's colours, and after
+/// the peel the real title and buttons take those colours.
 /// The Play button always gets the colour that stands out most from the background.
 /// </summary>
 public class MenuTheme : MonoBehaviour
@@ -32,7 +32,6 @@ public class MenuTheme : MonoBehaviour
     [Serializable]
     public class ThemedButton
     {
-        public RectTransform button;
         public Image frame;
         public Image key;
         public Image front;
@@ -40,19 +39,19 @@ public class MenuTheme : MonoBehaviour
     }
 
     [SerializeField] private BackgroundPeel background;
-    [SerializeField] private Graphic firstWord;    // the colour layer of "PEEL" in the title sticker
-    [SerializeField] private Graphic secondWord;   // the colour layer of "PARTY"
+    [SerializeField] private Graphic firstWord;        // the colour layer of "PEEL" in the title sticker
+    [SerializeField] private Graphic secondWord;       // the colour layer of "PARTY"
     [SerializeField] private ThemedButton[] buttons;
-    [SerializeField] private Theme[] themes;   // one for each background colour, in the same order
-    [SerializeField] private float titleFadeDuration = 0.4f;
-    [SerializeField] private float buttonPopDelay = 0.07f;
-    [SerializeField] private float buttonPopStrength = 0.12f;
+    [SerializeField] private Graphic nextFirstWord;    // the same, on the page under the top one
+    [SerializeField] private Graphic nextSecondWord;
+    [SerializeField] private ThemedButton[] nextButtons;
+    [SerializeField] private Theme[] themes;           // one for each background colour, in the same order
 
     private void OnEnable()
     {
         if (background != null)
         {
-            background.StickerChanged += OnStickerChanged;
+            background.StickerChanged += Apply;
         }
     }
 
@@ -60,75 +59,52 @@ public class MenuTheme : MonoBehaviour
     {
         if (background != null)
         {
-            background.StickerChanged -= OnStickerChanged;
+            background.StickerChanged -= Apply;
         }
-        DOTween.Kill(this);
     }
 
     private void Start()
     {
-        Apply(background != null ? background.CurrentColour : 0, false);
+        Apply(background != null ? background.CurrentColour : 0);
     }
 
-    private void OnStickerChanged(int colourIndex)
-    {
-        Apply(colourIndex, true);
-    }
-
-    private void Apply(int colourIndex, bool animate)
+    private void Apply(int colourIndex)
     {
         if (themes == null || themes.Length == 0)
         {
             return;
         }
         Theme theme = themes[colourIndex % themes.Length];
-        DOTween.Kill(this, true);   // finish a change that is still running first
+        Theme nextTheme = themes[(colourIndex + 1) % themes.Length];
+        SetLook(firstWord, secondWord, buttons, theme);
+        SetLook(nextFirstWord, nextSecondWord, nextButtons, nextTheme);
+    }
 
-        SetWordColour(firstWord, theme.firstWordColour, animate);
-        SetWordColour(secondWord, theme.secondWordColour, animate);
-
-        if (buttons == null)
+    private static void SetLook(Graphic first, Graphic second, ThemedButton[] themedButtons, Theme theme)
+    {
+        if (first != null)
+        {
+            first.color = theme.firstWordColour;
+        }
+        if (second != null)
+        {
+            second.color = theme.secondWordColour;
+        }
+        if (themedButtons == null)
         {
             return;
         }
-        for (int i = 0; i < buttons.Length; i++)
+        foreach (ThemedButton button in themedButtons)
         {
-            ThemedButton button = buttons[i];
             ButtonSprites sprites = button.isMain ? theme.mainButton : theme.otherButtons;
-            if (!animate)
+            if (sprites == null)
             {
-                SetSprites(button, sprites);
                 continue;
             }
-            DOVirtual.DelayedCall(i * buttonPopDelay, () => PopInto(button, sprites))
-                .SetUpdate(true)
-                .SetTarget(this);
+            SetSprite(button.frame, sprites.frame);
+            SetSprite(button.key, sprites.key);
+            SetSprite(button.front, sprites.front);
         }
-    }
-
-    // The button gets its new colour with a little bounce
-    private void PopInto(ThemedButton button, ButtonSprites sprites)
-    {
-        SetSprites(button, sprites);
-        if (button.button == null)
-        {
-            return;
-        }
-        button.button.DOKill(true);
-        button.button.DOPunchScale(Vector3.one * buttonPopStrength, 0.35f, 8, 0.8f)
-            .SetUpdate(true)
-            .SetLink(button.button.gameObject);
-    }
-
-    private static void SetSprites(ThemedButton button, ButtonSprites sprites)
-    {
-        if (sprites == null)
-        {
-            return;
-        }
-        SetSprite(button.frame, sprites.frame);
-        SetSprite(button.key, sprites.key);
-        SetSprite(button.front, sprites.front);
     }
 
     private static void SetSprite(Image image, Sprite sprite)
@@ -136,25 +112,6 @@ public class MenuTheme : MonoBehaviour
         if (image != null && sprite != null)
         {
             image.sprite = sprite;
-        }
-    }
-
-    private void SetWordColour(Graphic word, Color colour, bool animate)
-    {
-        if (word == null)
-        {
-            return;
-        }
-        if (animate)
-        {
-            word.DOColor(colour, titleFadeDuration)
-                .SetEase(Ease.OutQuad)
-                .SetUpdate(true)
-                .SetTarget(this);
-        }
-        else
-        {
-            word.color = colour;
         }
     }
 }

@@ -102,7 +102,7 @@ At least 5 different effects across the project.
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
 | 11 | Main Menu background | The background is a big polka dot sticker with a soft colour gradient, a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers with soft shadows (Christmas stickers on the first one) | Click on the corner | DOTween.To | Done |
-| 12 | Main Menu theme | The title fades to the new colours and the buttons pop into their new colours one by one | A new colour comes out | DOColor, DOPunchScale | Done |
+| 12 | Main Menu theme | Every page has its own title and button colours. The title and the buttons are on the page, so they peel off with it, and the next page already shows them in its own colours | Click on the corner | DOTween.To | Done |
 | 13 | Gift box | Floats up and down, its shadow gets a little smaller when it goes up, and sparkles twinkle around it | Always (loop) | DOAnchorPosY, DOScale, Sequence | Done |
 | 14 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
 | 15 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
@@ -111,9 +111,9 @@ At least 5 different effects across the project.
 
 ## 9. Playtest
 
-(Filled in class on 17 December.)
+I tested the game in class on 17 December.
 
-- Tester:
-- What confused them:
-- What they liked:
-- What I changed after the test:
+- Testers: Nazlıcan Kanoğlu, Belensu Sanin, Ömer Efe Harbili and Esmanur Papakçı
+- What confused them: Nazlıcan said that the buttons and the game logo did not look like a part of the page, because the sticker went behind them when you peeled it. The other testers agreed with her.
+- What they liked: All of them liked the game in general.
+- What I changed after the test: I put the title and the buttons on the page. Now, when you peel the page, they peel off with it, and the next page already has its own title and buttons in its own colours. The floating gift box stays above the pages.
