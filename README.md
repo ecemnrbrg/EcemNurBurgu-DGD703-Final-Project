@@ -76,13 +76,14 @@ Update the Status column as you work.
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
 | 1 | Splash | Pink polka dot sticker background, logo, tagline, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, one big Play button, a How to Play button, Settings and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings, How to Play | Done |
+| 2 | Main Menu | Title, one big Play button, a How to Play button, Settings, the Sticker Book and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 5 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
 | 6 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
 | 7 | Game Over / Win | Result, stars, score, Restart, Main Menu | Game, Main Menu | Wireframed |
 | 8 | How to Play | Four steps with pictures (how to peel, only the top sticker, hearts and time, how to win), a "Made by" line, Back | Main Menu | Done |
+| 9 | Sticker Book | All 36 stickers in four rows (the ones you don't have yet are dark shapes), a counter, a hint, Back | Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -98,17 +99,18 @@ At least 5 different effects across the project.
 | 4 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
 | 5 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |
 | 6 | Splash screen | Fades into the first sticker of the Main Menu (the Christmas one), then the Main Menu opens | Bar is full | DOFade | Done |
-| 7 | Settings and How to Play panels | Pop in and fade in, close faster | Open / close | DOScale, DOFade | Done |
+| 7 | Settings, How to Play and Sticker Book panels | Pop in and fade in, close faster | Open / close | DOScale, DOFade | Done |
 | 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
 | 11 | Main Menu background | The background is a big polka dot sticker with a soft colour gradient, a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers with soft shadows (Christmas stickers on the first one) | Click on the corner | DOTween.To | Done |
 | 12 | Main Menu theme | Every page has its own title and button colours. The title and the buttons are on the page, so they peel off with it, and the next page already shows them in its own colours | Click on the corner | DOTween.To | Done |
 | 13 | Gift box | Floats up and down, its shadow gets a little smaller when it goes up, and sparkles twinkle around it | Always (loop) | DOAnchorPosY, DOScale, Sequence | Done |
-| 14 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
-| 15 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
-| 16 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
-| 17 | Win stars | Pop in one by one | Win | DOScale | Planned |
+| 14 | Sticker Book | The stickers pop in one by one. Stickers you don't have yet are dark shapes. When you peel a menu page, its stickers go into the book | Open the book / peel a page | DOScale | Done |
+| 15 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
+| 16 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
+| 17 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
+| 18 | Win stars | Pop in one by one | Win | DOScale | Planned |
 
 ## 9. Playtest
 
