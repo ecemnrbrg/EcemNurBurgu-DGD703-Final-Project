@@ -76,12 +76,13 @@ Update the Status column as you work.
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
 | 1 | Splash | Pink polka dot sticker background, logo, tagline, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, one big Play button, Settings and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings | Done |
+| 2 | Main Menu | Title, one big Play button, a How to Play button, Settings and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings, How to Play | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 5 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
 | 6 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
 | 7 | Game Over / Win | Result, stars, score, Restart, Main Menu | Game, Main Menu | Wireframed |
+| 8 | How to Play | Four steps with pictures (how to peel, only the top sticker, hearts and time, how to win), a "Made by" line, Back | Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
@@ -97,7 +98,7 @@ At least 5 different effects across the project.
 | 4 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
 | 5 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |
 | 6 | Splash screen | Fades into the first sticker of the Main Menu (the Christmas one), then the Main Menu opens | Bar is full | DOFade | Done |
-| 7 | Settings panel | Pops in and fades in, closes faster | Open / close | DOScale, DOFade | Done |
+| 7 | Settings and How to Play panels | Pop in and fade in, close faster | Open / close | DOScale, DOFade | Done |
 | 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |

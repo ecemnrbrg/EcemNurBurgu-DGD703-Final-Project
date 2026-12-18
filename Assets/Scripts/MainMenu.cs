@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Connects the main menu buttons.
 /// Play opens the level select panel and Level 1 loads the game.
-/// Settings pops the settings panel in, the Back buttons hide the panels again
+/// Settings and How to Play pop their panels in, the Back buttons hide the panels again
 /// and Quit exits the game.
 /// </summary>
 public class MainMenu : MonoBehaviour
@@ -18,10 +18,13 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button backButton;        // Back in the settings panel
     [SerializeField] private Button levelOneButton;
     [SerializeField] private Button levelBackButton;   // Back in the level select panel
+    [SerializeField] private Button howToPlayButton;
+    [SerializeField] private Button howToPlayBackButton;   // Back in the how to play panel
 
     [Header("Panels")]
     [SerializeField] private RectTransform settingsPanel;
     [SerializeField] private RectTransform levelSelectPanel;
+    [SerializeField] private RectTransform howToPlayPanel;
     [SerializeField] private float panelPopDuration = 0.3f;
 
     [Header("Scenes")]
@@ -34,6 +37,7 @@ public class MainMenu : MonoBehaviour
     {
         PreparePanel(settingsPanel);
         PreparePanel(levelSelectPanel);
+        PreparePanel(howToPlayPanel);
     }
 
     private void OnEnable()
@@ -44,6 +48,8 @@ public class MainMenu : MonoBehaviour
         backButton.onClick.AddListener(CloseSettings);
         levelOneButton.onClick.AddListener(PlayGame);
         levelBackButton.onClick.AddListener(CloseLevelSelect);
+        howToPlayButton.onClick.AddListener(OpenHowToPlay);
+        howToPlayBackButton.onClick.AddListener(CloseHowToPlay);
     }
 
     private void OnDisable()
@@ -54,6 +60,8 @@ public class MainMenu : MonoBehaviour
         backButton.onClick.RemoveListener(CloseSettings);
         levelOneButton.onClick.RemoveListener(PlayGame);
         levelBackButton.onClick.RemoveListener(CloseLevelSelect);
+        howToPlayButton.onClick.RemoveListener(OpenHowToPlay);
+        howToPlayBackButton.onClick.RemoveListener(CloseHowToPlay);
     }
 
     public void PlayGame()
@@ -84,6 +92,16 @@ public class MainMenu : MonoBehaviour
     public void CloseLevelSelect()
     {
         ClosePanel(levelSelectPanel);
+    }
+
+    public void OpenHowToPlay()
+    {
+        OpenPanel(howToPlayPanel);
+    }
+
+    public void CloseHowToPlay()
+    {
+        ClosePanel(howToPlayPanel);
     }
 
     public void QuitGame()
