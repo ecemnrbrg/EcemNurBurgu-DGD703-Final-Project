@@ -15,15 +15,18 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 - **The player:** turns the box and peels the stickers with the mouse.
 - **Win when:** you peel all 30 stickers in 2 minutes.
 - **Lose when:** the time is over or 3 stickers rip (you have 3 hearts).
+- **Stars:** 3 stars if no sticker rips, 2 stars after one rip, 1 star after two rips.
+- **On top or under?** A sticker is under another one when at least 3% of it is covered. The game reads the sticker pictures for this, so the rule is the same as what you see.
 
 ## 3. Controls
 
 | Key / Input | Action |
 |---|---|
-| Mouse drag on a sticker | Peel the sticker |
-| A / D | Turn the box left / right |
-| W / S | Turn the box up / down |
-| ESC | Pause |
+| Mouse drag on a sticker (or a click) | Peel the sticker |
+| Mouse drag next to the box (or right mouse drag) | Turn the box |
+| A / D (or the arrow keys) | Turn the box left / right |
+| W / S (or the arrow keys) | Turn the box up / down |
+| ESC | Pause / Resume |
 
 ## 4. UI Vision
 
@@ -34,7 +37,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
   - *Monument Valley:* I took the idea of one object in the middle and the pastel colors.
   - *A Little to the Left:* I took the calm and simple menus.
   - *Unpacking:* I took the small sounds and animations for every action.
-- **How the UI helps the player:** the bar at the top shows how many stickers are left. The timer and the hearts are on the top left. The score is on the top right. Stickers under another sticker look the same as the others, because finding the sticker on top is the puzzle. Only the tutorial will show a hint.
+- **How the UI helps the player:** the bar at the top shows how many stickers you peeled. The hearts are on the top left, and the timer and the Pause button are on the top right. Stickers under another sticker look the same as the others, because finding the sticker on top is the puzzle. The How to Play panel explains the rules.
 
 ## 5. Style Guide
 
@@ -67,7 +70,7 @@ Assets/
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
 - Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI_Button_Play.png`, `PauseMenu.cs`)
-- The Game scene is empty for now. I will add the gift box later.
+- The Game scene has Level 1. The `StickerBox` script builds the gift box and puts 30 stickers on it, and the `PeelGame` script has the rules, the HUD, the Pause panel and the result panel. Every sticker you peel also goes into the Sticker Book.
 
 ## 7. Screen List
 
@@ -78,11 +81,11 @@ Update the Status column as you work.
 | 1 | Splash | Pink polka dot sticker background, logo, tagline, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
-| 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
-| 5 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
-| 6 | Pause | Resume, Settings, Main Menu | Game, Settings, Main Menu | Wireframed |
-| 7 | Game Over / Win | Result, stars, score, Restart, Main Menu | Game, Main Menu | Wireframed |
-| 8 | How to Play | Four steps with pictures (how to peel, only the top sticker, hearts and time, how to win), a "Made by" line, Back | Main Menu | Done |
+| 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu | Done |
+| 5 | Game HUD | The gift box with 30 stickers, hearts, the sticker bar with a counter, the timer, the Pause button | Pause, Game Over / Win | Done |
+| 6 | Pause | How many stickers and how much time are left, Resume, Restart, Main Menu | Game, Main Menu | Done |
+| 7 | Game Over / Win | YOU WIN!, TIME'S UP! or OUT OF HEARTS!, up to 3 stars, the time left or the stickers you peeled, Restart, Main Menu | Game, Main Menu | Done |
+| 8 | How to Play | Four steps with pictures (how to peel and turn the box, only the top sticker, hearts and time, how to win), a "Made by" line, Back | Main Menu | Done |
 | 9 | Sticker Book | All 36 stickers in four rows (the ones you don't have yet are dark shapes), a counter, a hint, Back | Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
@@ -107,10 +110,13 @@ At least 5 different effects across the project.
 | 12 | Main Menu theme | Every page has its own title and button colours. The title and the buttons are on the page, so they peel off with it, and the next page already shows them in its own colours | Click on the corner | DOTween.To | Done |
 | 13 | Gift box | Floats up and down, its shadow gets a little smaller when it goes up, and sparkles twinkle around it | Always (loop) | DOAnchorPosY, DOScale, Sequence | Done |
 | 14 | Sticker Book | The stickers pop in one by one. Stickers you don't have yet are dark shapes. When you peel a menu page, its stickers go into the book | Open the book / peel a page | DOScale | Done |
-| 15 | Sticker | Flies off and gets smaller | Sticker peeled | DOMove, DOScale | Planned |
-| 16 | Sticker bar | Fills up | Sticker peeled | DOFillAmount | Planned |
-| 17 | Heart | Shakes and disappears | Sticker rips | DOShakeRotation, DOFade | Planned |
-| 18 | Win stars | Pop in one by one | Win | DOScale | Planned |
+| 15 | Sticker | Lifts off the box, spins, gets smaller and flies to the sticker bar | Sticker peeled | Sequence, DOMove, DOScale, DOLocalRotate | Done |
+| 16 | Sticker bar | Fills up when the sticker arrives, and the Santa icon punches | Sticker peeled | DOFillAmount, DOPunchScale | Done |
+| 17 | Heart | Shakes, gets smaller and fades. The sticker shakes and flashes red, and the camera shakes a little | Sticker rips | DOShakeRotation, DOScale, DOFade, DOColor, DOShakePosition | Done |
+| 18 | Win stars | Pop in one by one | Win | DOScale + SetDelay | Done |
+| 19 | Start banner | "PEEL ALL THE STICKERS!" pops in, waits and fades out | Level starts | Sequence, DOScale, DOFade | Done |
+| 20 | Timer | Turns red and jumps every second | Last 10 seconds | DOPunchScale | Done |
+| 21 | Pause and result panels | The dark background fades in and the card pops | Pause, win or lose | DOFade, DOScale | Done |
 
 ## 9. Playtest
 

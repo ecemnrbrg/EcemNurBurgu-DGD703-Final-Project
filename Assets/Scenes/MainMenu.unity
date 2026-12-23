@@ -17863,7 +17863,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Drag a sticker with the mouse to peel it off the box.
+  m_text: "Drag a sticker to peel it off.\nDrag next to the box to turn it."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 21adff4510ca6db49adb622d252e0bb0, type: 2}
   m_sharedMaterial: {fileID: -6783401790891629899, guid: 21adff4510ca6db49adb622d252e0bb0, type: 2}
