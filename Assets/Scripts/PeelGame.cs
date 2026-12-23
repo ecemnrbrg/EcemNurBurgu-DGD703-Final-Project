@@ -14,7 +14,6 @@ using UnityEngine.UI;
 public class PeelGame : MonoBehaviour
 {
     [SerializeField] private StickerBox box;
-    [SerializeField] private Camera viewCamera;
     [SerializeField] private float timeLimit = 120f;
     [SerializeField] private string menuScene = "MainMenu";
 
@@ -177,11 +176,7 @@ public class PeelGame : MonoBehaviour
             rt.DOScale(0.75f, 0.45f).SetUpdate(true).SetLink(heart.gameObject);
             heart.DOFade(0.2f, 0.45f).SetUpdate(true).SetLink(heart.gameObject);
         }
-        if (viewCamera != null)
-        {
-            viewCamera.transform.DOKill(true);
-            viewCamera.transform.DOShakePosition(0.25f, 0.05f, 20).SetLink(viewCamera.gameObject);
-        }
+        box.Shake();
         if (heartsLeft == 0)
         {
             Lose("OUT OF HEARTS!");

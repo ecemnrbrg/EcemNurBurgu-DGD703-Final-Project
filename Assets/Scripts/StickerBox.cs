@@ -1,13 +1,15 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Builds the gift box of a level with its stickers, and handles the input: drag a sticker to peel
-/// it (a click works too), drag anywhere else (or with the right button) to turn the box.
-/// A / D and W / S (or the arrow keys) turn the box too.
+/// Builds the gift box of a level with its stickers, and handles the input:
+/// - pull a sticker with the mouse: it peels off like a real sticker (a click works too),
+/// - drag next to the box (or with the right button) to turn it freely, A / D and W / S turn it too,
+/// - the mouse wheel zooms in and out, R puts the box back to how it was at the start.
 /// A sticker can only be peeled when no other sticker lies on it; pulling a covered one rips it.
 /// The stickers read their own pictures for this, so the rule follows exactly what you see.
 /// </summary>
@@ -22,6 +24,7 @@ public class StickerBox : MonoBehaviour
 
     [SerializeField] private Camera viewCamera;
     [SerializeField] private Shader litShader;
+    [SerializeField] private Shader stickerShader;
     [SerializeField] private Texture2D bodyTexture;
     [SerializeField] private Texture2D lidTexture;
     [SerializeField] private Color lidColour = new Color(0.95f, 0.29f, 0.36f);
@@ -31,11 +34,14 @@ public class StickerBox : MonoBehaviour
     [SerializeField] private RectTransform peelTarget;    // the stickers fly to this HUD element
     [SerializeField] private int stickersPerFace = 6;
     [SerializeField] private int seed = 24;
-    [SerializeField] private float dragToPeel = 18f;      // pixels
+    [SerializeField] private float dragToPeel = 12f;      // pixels before a pull counts
+    [SerializeField] private float peelOffAt = 0.6f;      // the sticker comes off when this much is peeled
     [SerializeField] private float turnSpeed = 0.35f;     // degrees per pixel of mouse drag
     [SerializeField] private float keyTurnSpeed = 120f;   // degrees per second with the keys
     [SerializeField] private float startYaw = 35f;
     [SerializeField] private float startPitch = -8f;
+    [SerializeField] private float minDistance = 3f;      // the closest the camera can zoom in
+    [SerializeField] private float maxDistance = 8.5f;    // the furthest the camera can zoom out
 
     public event Action<StickerPiece> Peeled;
     public event Action<StickerPiece> Ripped;
@@ -61,52 +67,74 @@ public class StickerBox : MonoBehaviour
 
     private readonly List<StickerPiece> pieces = new List<StickerPiece>();
     private Transform boxRoot;
-    private StickerPiece pressed;
+    private Quaternion startRotation;
+    private Tween shake;
+
+    // the mouse
+    private StickerPiece pressed;    // the sticker the mouse is holding
+    private Vector2 grabPoint;       // where that sticker was grabbed, on its face
+    private bool pulling;
+    private bool turning;
     private Vector2 pressPosition;
     private Vector2 lastPointer;
-    private bool turning;
-    private float yaw;
-    private float pitch;
+    private Vector2 spin;            // pixels per second: the box keeps turning a bit after you let go
+
+    // the camera zoom
+    private Vector3 lookPoint;
+    private float distance;
+    private float targetDistance;
+    private float startDistance;
 
     private void Awake()
     {
-        yaw = startYaw;
-        pitch = startPitch;
         Build();
+        if (viewCamera != null)
+        {
+            // the camera looks at a point in front of it; zooming moves it closer or further on that line
+            Transform cam = viewCamera.transform;
+            distance = Vector3.Dot(transform.position - cam.position, cam.forward);
+            lookPoint = cam.position + cam.forward * distance;
+            targetDistance = startDistance = distance;
+        }
     }
 
     private void Update()
     {
-        TurnWithKeys();
         Mouse mouse = Mouse.current;
-        if (mouse == null || viewCamera == null)
+        if (viewCamera == null)
+        {
+            return;
+        }
+        if (!InputEnabled)
+        {
+            Release(false);
+            spin = Vector2.zero;
+            return;
+        }
+        TurnWithKeys();
+        if (mouse == null)
         {
             return;
         }
         Vector2 pointer = mouse.position.ReadValue();
+        Zoom(mouse);
 
         if (mouse.leftButton.wasPressedThisFrame)
         {
-            pressed = null;
-            turning = false;
-            if (InputEnabled && !PointerOverUI())
+            Release(false);
+            spin = Vector2.zero;
+            if (!PointerOverUI())
             {
-                pressed = StickerAt(pointer);
+                pressed = StickerAt(pointer, out grabPoint);
                 turning = pressed == null;
                 pressPosition = pointer;
             }
         }
         else if (mouse.leftButton.isPressed)
         {
-            if (!InputEnabled)
+            if (pressed != null)
             {
-                pressed = null;
-                turning = false;
-            }
-            if (pressed != null && (pointer - pressPosition).sqrMagnitude > dragToPeel * dragToPeel)
-            {
-                TryPeel(pressed);
-                pressed = null;
+                PullSticker(pointer);
             }
             else if (turning)
             {
@@ -115,18 +143,21 @@ public class StickerBox : MonoBehaviour
         }
         else if (mouse.leftButton.wasReleasedThisFrame)
         {
-            // a simple click on a sticker peels it too
-            if (pressed != null && InputEnabled && StickerAt(pointer) == pressed)
-            {
-                TryPeel(pressed);
-            }
-            pressed = null;
-            turning = false;
+            Release(true, pointer);
         }
 
-        if (InputEnabled && mouse.rightButton.isPressed && !mouse.rightButton.wasPressedThisFrame)
+        if (mouse.rightButton.isPressed && !mouse.rightButton.wasPressedThisFrame)
         {
             Turn(pointer - lastPointer);
+        }
+        else if (!turning)
+        {
+            // after you let go, the box slows down and stops
+            spin *= Mathf.Exp(-6f * Time.deltaTime);
+            if (spin.sqrMagnitude > 1f)
+            {
+                Rotate(-spin.x * turnSpeed * Time.deltaTime, spin.y * turnSpeed * Time.deltaTime);
+            }
         }
         lastPointer = pointer;
     }
@@ -148,7 +179,8 @@ public class StickerBox : MonoBehaviour
         // the dotted top of the lid is a flat quad lying on the rim, so its pattern never shows on the edges
         Part("LidTop", PrimitiveType.Quad, new Vector3(0f, 0.5615f, 0f), new Vector3(90f, 0f, 0f), new Vector3(1.06f, 1.06f, 1f),
              MakeMaterial(shader, lidTexture, Color.white));
-        ApplyRotation();
+        startRotation = Quaternion.AngleAxis(startPitch, Vector3.right) * Quaternion.AngleAxis(startYaw, Vector3.up);
+        boxRoot.localRotation = startRotation;
         BuildBackground();
         BuildStickers();
     }
@@ -186,9 +218,9 @@ public class StickerBox : MonoBehaviour
             background.sortingOrder = -100;
             Transform t = background.transform;
             t.SetParent(viewCamera.transform, false);
-            float distance = 30f;
-            t.localPosition = new Vector3(0f, 0f, distance);
-            float height = 2f * distance * Mathf.Tan(viewCamera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            float far = 30f;
+            t.localPosition = new Vector3(0f, 0f, far);
+            float height = 2f * far * Mathf.Tan(viewCamera.fieldOfView * 0.5f * Mathf.Deg2Rad);
             float width = height * viewCamera.aspect;
             Vector2 size = PictureSize(backgroundSprite);
             t.localScale = Vector3.one * (Mathf.Max(width / size.x, height / size.y) * 1.1f);
@@ -217,6 +249,14 @@ public class StickerBox : MonoBehaviour
 
     private void BuildStickers()
     {
+        // one material for every kind of sticker; the sticker shader shows a white back when it bends
+        Shader shader = stickerShader != null ? stickerShader : Shader.Find("Peel Party/Sticker");
+        if (shader == null || !shader.isSupported)
+        {
+            shader = Shader.Find("Sprites/Default");
+        }
+        Dictionary<Sprite, Material> materials = new Dictionary<Sprite, Material>();
+
         System.Random random = new System.Random(seed);
         int typeIndex = 0;
         for (int face = 0; face < FaceCentres.Length; face++)
@@ -236,9 +276,14 @@ public class StickerBox : MonoBehaviour
                 Vector2 place = Places[i] + new Vector2(Range(random, -0.012f, 0.012f), Range(random, -0.012f, 0.012f));
                 float size = Range(random, 0.48f, 0.52f);
                 float angle = Range(random, -12f, 12f);
+                if (!materials.TryGetValue(type.sprite, out Material material))
+                {
+                    material = new Material(shader) { mainTexture = type.sprite.texture };
+                    materials[type.sprite] = material;
+                }
                 StickerPiece piece = new GameObject(type.id).AddComponent<StickerPiece>();
                 piece.transform.SetParent(anchor, false);
-                piece.Setup(type.id, type.sprite, face, order[i], place, size, angle);
+                piece.Setup(type.id, type.sprite, material, face, order[i], place, size, angle);
                 pieces.Add(piece);
             }
         }
@@ -267,80 +312,79 @@ public class StickerBox : MonoBehaviour
         return min + (float)random.NextDouble() * (max - min);
     }
 
-    // ------------------------------------------------------------------ playing
+    // ------------------------------------------------------------------ peeling
 
-    private void TurnWithKeys()
+    private void PullSticker(Vector2 pointer)
     {
-        Keyboard keyboard = Keyboard.current;
-        if (!InputEnabled || keyboard == null)
+        if (!pulling)
         {
-            return;
-        }
-        float left = keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f;
-        float right = keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f;
-        float up = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f;
-        float down = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f;
-        if (left == right && up == down)
-        {
-            return;
-        }
-        yaw += (left - right) * keyTurnSpeed * Time.deltaTime;
-        pitch = Mathf.Clamp(pitch + (up - down) * keyTurnSpeed * 0.6f * Time.deltaTime, -55f, 25f);
-        ApplyRotation();
-    }
-
-    private void Turn(Vector2 delta)
-    {
-        yaw -= delta.x * turnSpeed;
-        pitch = Mathf.Clamp(pitch + delta.y * turnSpeed, -55f, 25f);
-        ApplyRotation();
-    }
-
-    private void ApplyRotation()
-    {
-        boxRoot.localRotation = Quaternion.AngleAxis(pitch, Vector3.right) * Quaternion.AngleAxis(yaw, Vector3.up);
-    }
-
-    private static bool PointerOverUI()
-    {
-        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-    }
-
-    // The sticker under the mouse: the highest one in the pile, on a face that looks at the camera
-    private StickerPiece StickerAt(Vector2 pointer)
-    {
-        Physics.SyncTransforms();   // the box may have turned since the last physics step
-        Ray ray = viewCamera.ScreenPointToRay(pointer);
-        StickerPiece best = null;
-        foreach (RaycastHit hit in Physics.RaycastAll(ray, 100f))
-        {
-            StickerPiece piece = hit.collider.GetComponent<StickerPiece>();
-            if (piece == null || piece.Peeled || Vector3.Dot(piece.Outward, ray.direction) >= 0f || !piece.Contains(hit.point))
+            if ((pointer - pressPosition).sqrMagnitude < dragToPeel * dragToPeel)
             {
-                continue;
+                return;
             }
-            if (best == null || piece.Order > best.Order)
+            if (IsCovered(pressed))
             {
-                best = piece;
+                Rip(pressed);
+                pressed = null;
+                return;
+            }
+            pulling = true;
+        }
+        if (FacePoint(pressed, pointer, out Vector2 now))
+        {
+            pressed.Pull(now - grabPoint);
+            if (pressed.PeelAmount >= peelOffAt)
+            {
+                Peel(pressed);
+                pressed = null;
+                pulling = false;
             }
         }
-        return best;
     }
 
-    private void TryPeel(StickerPiece piece)
+    // let go of the mouse: a sticker that is peeled far enough comes off, a click peels it too
+    private void Release(bool mouseUp, Vector2 pointer = default)
     {
-        if (piece == null || piece.Peeled)
+        if (pressed != null)
         {
-            return;
+            if (pulling)
+            {
+                if (mouseUp && pressed.PeelAmount >= 0.3f)
+                {
+                    Peel(pressed);
+                }
+                else
+                {
+                    pressed.LetGo();
+                }
+            }
+            else if (mouseUp && StickerAt(pointer, out _) == pressed)
+            {
+                if (IsCovered(pressed))
+                {
+                    Rip(pressed);
+                }
+                else
+                {
+                    Peel(pressed);
+                }
+            }
         }
-        if (IsCovered(piece))
-        {
-            piece.PlayRip();
-            Ripped?.Invoke(piece);
-            return;
-        }
+        pressed = null;
+        pulling = false;
+        turning = false;
+    }
+
+    private void Peel(StickerPiece piece)
+    {
         piece.PlayPeel(PeelTargetPoint(), 0.5f);
         Peeled?.Invoke(piece);
+    }
+
+    private void Rip(StickerPiece piece)
+    {
+        piece.PlayRip();
+        Ripped?.Invoke(piece);
     }
 
     /// <summary>Is another sticker lying on this one?</summary>
@@ -370,13 +414,138 @@ public class StickerBox : MonoBehaviour
         return false;
     }
 
+    // The sticker under the mouse: the highest one in the pile, on a face that looks at the camera
+    private StickerPiece StickerAt(Vector2 pointer, out Vector2 facePoint)
+    {
+        Physics.SyncTransforms();   // the box may have turned since the last physics step
+        Ray ray = viewCamera.ScreenPointToRay(pointer);
+        StickerPiece best = null;
+        facePoint = Vector2.zero;
+        foreach (RaycastHit hit in Physics.RaycastAll(ray, 100f))
+        {
+            StickerPiece piece = hit.collider.GetComponent<StickerPiece>();
+            if (piece == null || piece.Peeled || Vector3.Dot(piece.Outward, ray.direction) >= 0f || !piece.Contains(hit.point))
+            {
+                continue;
+            }
+            if (best == null || piece.Order > best.Order)
+            {
+                best = piece;
+                Vector3 local = piece.transform.parent.InverseTransformPoint(hit.point);
+                facePoint = new Vector2(local.x, local.y);
+            }
+        }
+        return best;
+    }
+
+    // where the mouse is on the face of a sticker
+    private bool FacePoint(StickerPiece piece, Vector2 pointer, out Vector2 facePoint)
+    {
+        Transform face = piece.transform.parent;
+        Ray ray = viewCamera.ScreenPointToRay(pointer);
+        Plane plane = new Plane(piece.Outward, face.position);
+        if (plane.Raycast(ray, out float enter))
+        {
+            Vector3 local = face.InverseTransformPoint(ray.GetPoint(enter));
+            facePoint = new Vector2(local.x, local.y);
+            return true;
+        }
+        facePoint = Vector2.zero;
+        return false;
+    }
+
     // A point in front of the camera, right where the HUD target is on the screen
     private Vector3 PeelTargetPoint()
     {
         Vector3 screen = peelTarget != null
             ? (Vector3)RectTransformUtility.WorldToScreenPoint(null, peelTarget.position)
             : new Vector3(Screen.width * 0.5f, Screen.height * 0.92f, 0f);
-        screen.z = 2.5f;
+        screen.z = Mathf.Min(2.5f, distance * 0.45f);   // always in front of the box
         return viewCamera.ScreenToWorldPoint(screen);
+    }
+
+    // ------------------------------------------------------------------ turning and zooming
+
+    private void TurnWithKeys()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            return;
+        }
+        if (keyboard.rKey.wasPressedThisFrame)
+        {
+            ResetView();
+        }
+        float left = keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f;
+        float right = keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f;
+        float up = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f;
+        float down = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f;
+        if (left != right || up != down)
+        {
+            Rotate((left - right) * keyTurnSpeed * Time.deltaTime, (up - down) * keyTurnSpeed * Time.deltaTime);
+        }
+    }
+
+    private void Turn(Vector2 pixels)
+    {
+        Rotate(-pixels.x * turnSpeed, pixels.y * turnSpeed);
+        // remember how fast the mouse moved, so the box can keep turning after you let go
+        float dt = Mathf.Max(Time.deltaTime, 0.0001f);
+        spin = Vector2.Lerp(spin, pixels / dt, 0.5f);
+    }
+
+    // turns the box around the screen's up and right directions, so it can turn every way
+    private void Rotate(float sideways, float upwards)
+    {
+        Transform cam = viewCamera.transform;
+        boxRoot.rotation = Quaternion.AngleAxis(sideways, cam.up) * Quaternion.AngleAxis(upwards, cam.right) * boxRoot.rotation;
+    }
+
+    private void Zoom(Mouse mouse)
+    {
+        float wheel = mouse.scroll.ReadValue().y;
+        if (Mathf.Abs(wheel) > 20f)
+        {
+            wheel /= 120f;   // some mice give 120 for one step of the wheel
+        }
+        wheel = Mathf.Clamp(wheel, -3f, 3f);
+        if (wheel != 0f && !PointerOverUI())
+        {
+            targetDistance = Mathf.Clamp(targetDistance * Mathf.Pow(0.88f, wheel), minDistance, maxDistance);
+        }
+        if (!Mathf.Approximately(distance, targetDistance))
+        {
+            distance = Mathf.Lerp(distance, targetDistance, 1f - Mathf.Exp(-12f * Time.deltaTime));
+            if (Mathf.Abs(distance - targetDistance) < 0.001f)
+            {
+                distance = targetDistance;
+            }
+            viewCamera.transform.position = lookPoint - viewCamera.transform.forward * distance;
+        }
+    }
+
+    /// <summary>The box turns back to how it was at the start, and the zoom too.</summary>
+    public void ResetView()
+    {
+        spin = Vector2.zero;
+        targetDistance = startDistance;
+        boxRoot.DOKill();
+        boxRoot.DOLocalRotateQuaternion(startRotation, 0.4f).SetEase(Ease.OutQuad).SetLink(boxRoot.gameObject);
+    }
+
+    /// <summary>A little shake of the box, when a sticker rips.</summary>
+    public void Shake()
+    {
+        if (shake != null && shake.IsActive())
+        {
+            shake.Complete();
+        }
+        shake = boxRoot.DOShakePosition(0.25f, 0.035f, 20).SetLink(boxRoot.gameObject);
+    }
+
+    private static bool PointerOverUI()
+    {
+        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
     }
 }
