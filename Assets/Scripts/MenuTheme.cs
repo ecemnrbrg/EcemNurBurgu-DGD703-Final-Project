@@ -27,6 +27,7 @@ public class MenuTheme : MonoBehaviour
         public Color secondWordColour = Color.white;
         public ButtonSprites mainButton;     // Play
         public ButtonSprites otherButtons;   // Settings and Quit
+        public Sprite heroObject;            // the big object on the right of the page
     }
 
     [Serializable]
@@ -42,9 +43,11 @@ public class MenuTheme : MonoBehaviour
     [SerializeField] private Graphic firstWord;        // the colour layer of "PEEL" in the title sticker
     [SerializeField] private Graphic secondWord;       // the colour layer of "PARTY"
     [SerializeField] private ThemedButton[] buttons;
+    [SerializeField] private Image hero;               // the big object on the page
     [SerializeField] private Graphic nextFirstWord;    // the same, on the page under the top one
     [SerializeField] private Graphic nextSecondWord;
     [SerializeField] private ThemedButton[] nextButtons;
+    [SerializeField] private Image nextHero;
     [SerializeField] private Theme[] themes;           // one for each background colour, in the same order
 
     private void OnEnable()
@@ -76,12 +79,13 @@ public class MenuTheme : MonoBehaviour
         }
         Theme theme = themes[colourIndex % themes.Length];
         Theme nextTheme = themes[(colourIndex + 1) % themes.Length];
-        SetLook(firstWord, secondWord, buttons, theme);
-        SetLook(nextFirstWord, nextSecondWord, nextButtons, nextTheme);
+        SetLook(firstWord, secondWord, buttons, hero, theme);
+        SetLook(nextFirstWord, nextSecondWord, nextButtons, nextHero, nextTheme);
     }
 
-    private static void SetLook(Graphic first, Graphic second, ThemedButton[] themedButtons, Theme theme)
+    private static void SetLook(Graphic first, Graphic second, ThemedButton[] themedButtons, Image heroImage, Theme theme)
     {
+        SetSprite(heroImage, theme.heroObject);
         if (first != null)
         {
             first.color = theme.firstWordColour;

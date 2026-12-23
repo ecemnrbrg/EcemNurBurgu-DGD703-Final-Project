@@ -82,7 +82,7 @@ Update the Status column as you work.
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
 | 1 | Splash | Pink polka dot sticker background, logo, tagline, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
+| 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, a floating object in the page's theme (a Christmas tree, a strawberry, a planet or a beach ball), a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu | Done |
 | 5 | Game HUD | The gift box with 30 stickers, hearts, the sticker bar with a counter, the timer, the Pause button | Pause, Game Over / Win | Done |
@@ -129,4 +129,4 @@ I tested the game in class on 17 December.
 - Testers: Nazlıcan Kanoğlu, Belensu Sanin, Ömer Efe Harbili and Esmanur Papakçı
 - What confused them: Nazlıcan said that the buttons and the game logo did not look like a part of the page, because the sticker went behind them when you peeled it. The other testers agreed with her.
 - What they liked: All of them liked the game in general.
-- What I changed after the test: I put the title and the buttons on the page. Now, when you peel the page, they peel off with it, and the next page already has its own title and buttons in its own colours. The floating gift box stays above the pages.
+- What I changed after the test: I put the title and the buttons on the page. Now, when you peel the page, they peel off with it, and the next page already has its own title and buttons in its own colours. Later I put the floating object on the page too, and every colour got its own object: a Christmas tree (Christmas), a strawberry (pink), a planet (lavender) and a beach ball (yellow).
