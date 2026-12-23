@@ -22,7 +22,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 
 | Key / Input | Action |
 |---|---|
-| Mouse drag on a sticker (or a click) | Peel the sticker: it bends and rolls back while you pull |
+| Mouse drag on a sticker (or a click) | Peel the sticker all the way off: it bends and rolls back while you pull |
 | Mouse drag next to the box (or right mouse drag) | Turn the box every way. It keeps turning a little after you let go |
 | Mouse wheel | Zoom in / out |
 | A / D (or the arrow keys) | Turn the box left / right |
@@ -113,7 +113,7 @@ At least 5 different effects across the project.
 | 12 | Main Menu theme | Every page has its own title and button colours. The title and the buttons are on the page, so they peel off with it, and the next page already shows them in its own colours | Click on the corner | DOTween.To | Done |
 | 13 | Gift box | Floats up and down, its shadow gets a little smaller when it goes up, and sparkles twinkle around it | Always (loop) | DOAnchorPosY, DOScale, Sequence | Done |
 | 14 | Sticker Book | The stickers pop in one by one. Stickers you don't have yet are dark shapes. When you peel a menu page, its stickers go into the book | Open the book / peel a page | DOScale | Done |
-| 15 | Sticker | While you pull it, the sticker bends and rolls back like a real sticker, and you see its white back and a soft shadow under it. When it is peeled far enough, it lifts off the box, spins, gets flat again, gets smaller and flies to the sticker bar. If you let go too early, it sticks back | Pull / sticker peeled | Mesh bend, Sequence, DOMove, DOScale, DOLocalRotate, DOTween.To | Done |
+| 15 | Sticker | While you pull it, the sticker bends and rolls back like a real sticker, and you see its white back and a soft shadow under it. It peels all the way off the box: if you let go after a third, it peels the rest by itself, and a click peels all of it by itself. Then it comes free, spins, gets smaller and flies to the sticker bar. If you let go too early, it sticks back | Pull / sticker peeled | Mesh bend, Sequence, DOMove, DOScale, DOLocalRotate, DOTween.To | Done |
 | 16 | Sticker bar | Fills up when the sticker arrives, and the Santa icon punches | Sticker peeled | DOFillAmount, DOPunchScale | Done |
 | 17 | Heart | Shakes, gets smaller and fades. The sticker lifts a tiny bit, shakes and flashes red, and the box shakes a little | Sticker rips | DOShakeRotation, DOScale, DOFade, DOTween.To, DOShakePosition | Done |
 | 18 | Win stars | Pop in one by one | Win | DOScale + SetDelay | Done |

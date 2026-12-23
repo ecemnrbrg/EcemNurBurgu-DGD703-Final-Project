@@ -26,7 +26,8 @@ public class StickerPiece : MonoBehaviour
     public Vector2 FacePosition { get; private set; }  // the middle of the sticker on its face
     public float Reach { get; private set; }           // no part of the sticker is further away than this
     public bool Peeled { get; private set; }
-    public float PeelAmount { get; private set; }      // 0 = flat on the box, 1 = all of it rolled over
+    public float PeelAmount { get; private set; }      // 0 = flat on the box, 1 = all of it peeled off
+    public float ArriveIn { get; private set; }        // seconds until a peeled sticker reaches the sticker bar
 
     /// <summary>Points on the body of the sticker, in the coordinates of its face.</summary>
     public IReadOnlyList<Vector2> BodyPoints => bodyPoints;
@@ -360,7 +361,20 @@ public class StickerPiece : MonoBehaviour
         return Mathf.Max(0.05f, end - start);
     }
 
-    /// <summary>The sticker comes off the box, flies to the sticker bar and gets smaller.</summary>
+    /// <summary>A click peels the sticker from the side where it was clicked.</summary>
+    public void AimFrom(Vector2 facePoint)
+    {
+        Vector2 toMiddle = FacePosition - facePoint;
+        if (toMiddle.sqrMagnitude > 0.0009f)
+        {
+            peelDirection = toMiddle.normalized;
+        }
+    }
+
+    /// <summary>
+    /// The sticker peels all the way off the box (it goes on by itself when you let go), then it
+    /// comes free and flies to the sticker bar, spinning and getting smaller.
+    /// </summary>
     public void PlayPeel(Vector3 target, float duration)
     {
         Peeled = true;
@@ -368,19 +382,21 @@ public class StickerPiece : MonoBehaviour
         DOTween.Kill(this);
         meshRenderer.sortingOrder = 1000 + Order;
         Sequence fly = DOTween.Sequence().SetTarget(this).SetLink(gameObject);
-        if (PeelAmount < 0.5f)
+        float rest = 0f;
+        if (PeelAmount < 0.999f)
         {
-            // a click: the sticker peels by itself first
-            fly.Append(DOTween.To(() => PeelAmount, SetPeel, 0.6f, 0.2f).SetEase(Ease.OutQuad));
+            // the rest of the peel, until the whole sticker is off the box
+            rest = 0.15f + 0.35f * (1f - PeelAmount);
+            fly.Append(DOTween.To(() => PeelAmount, SetPeel, 1f, rest).SetEase(Ease.InOutSine));
         }
-        Vector3 lifted = transform.localPosition + new Vector3(0f, 0f, -0.25f);
-        fly.Append(transform.DOLocalMove(lifted, 0.15f).SetEase(Ease.OutQuad))
-           .Join(transform.DOScale(1.15f, 0.15f))
-           .Append(transform.DOMove(target, duration).SetEase(Ease.InQuad))
+        Vector3 lifted = transform.localPosition + new Vector3(0f, 0f, -0.2f);
+        fly.Append(transform.DOLocalMove(lifted, 0.15f).SetEase(Ease.OutQuad))   // it comes free
+           .Join(transform.DOScale(1.1f, 0.15f))
+           .Append(transform.DOMove(target, duration).SetEase(Ease.InQuad))      // and flies to the bar
            .Join(transform.DOScale(0f, duration).SetEase(Ease.InQuad))
            .Join(transform.DOLocalRotate(new Vector3(0f, 0f, 360f), duration, RotateMode.LocalAxisAdd))
-           .Join(DOTween.To(() => PeelAmount, SetPeel, 0f, duration))   // it gets flat again while it flies
            .OnComplete(() => Destroy(gameObject));
+        ArriveIn = rest + 0.15f + duration;
     }
 
     /// <summary>The sticker was pulled while another one was on it: it lifts a tiny bit, shakes and flashes red.</summary>

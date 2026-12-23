@@ -145,13 +145,13 @@ public class PeelGame : MonoBehaviour
             AudioManager.Instance.PlayPeel();
         }
         // the bar fills when the sticker arrives at it
-        DOVirtual.DelayedCall(0.6f, () => { UpdateBar(true); PunchIcon(); }).SetTarget(this);
+        DOVirtual.DelayedCall(piece.ArriveIn, () => { UpdateBar(true); PunchIcon(); }).SetTarget(this);
         if (peeled >= box.Total)
         {
             PlayerPrefs.Save();
             playing = false;
             box.InputEnabled = false;
-            DOVirtual.DelayedCall(0.9f, Win).SetTarget(this);
+            DOVirtual.DelayedCall(piece.ArriveIn + 0.3f, Win).SetTarget(this);
         }
     }
 

@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Builds the gift box of a level with its stickers, and handles the input:
-/// - pull a sticker with the mouse: it peels off like a real sticker (a click works too),
+/// - pull a sticker with the mouse: it peels off like a real sticker, all the way (a click works too),
 /// - drag next to the box (or with the right button) to turn it freely, A / D and W / S turn it too,
 /// - the mouse wheel zooms in and out, R puts the box back to how it was at the start.
 /// A sticker can only be peeled when no other sticker lies on it; pulling a covered one rips it.
@@ -35,7 +35,8 @@ public class StickerBox : MonoBehaviour
     [SerializeField] private int stickersPerFace = 6;
     [SerializeField] private int seed = 24;
     [SerializeField] private float dragToPeel = 12f;      // pixels before a pull counts
-    [SerializeField] private float peelOffAt = 0.6f;      // the sticker comes off when this much is peeled
+    [SerializeField] private float peelOffAt = 1f;        // pulled this far, the sticker is all off the box
+    [SerializeField] private float finishPeelAt = 0.35f;  // let go after this much, and it peels the rest by itself
     [SerializeField] private float turnSpeed = 0.35f;     // degrees per pixel of mouse drag
     [SerializeField] private float keyTurnSpeed = 120f;   // degrees per second with the keys
     [SerializeField] private float startYaw = 35f;
@@ -349,7 +350,7 @@ public class StickerBox : MonoBehaviour
         {
             if (pulling)
             {
-                if (mouseUp && pressed.PeelAmount >= 0.3f)
+                if (mouseUp && pressed.PeelAmount >= finishPeelAt)
                 {
                     Peel(pressed);
                 }
@@ -366,6 +367,7 @@ public class StickerBox : MonoBehaviour
                 }
                 else
                 {
+                    pressed.AimFrom(grabPoint);
                     Peel(pressed);
                 }
             }
