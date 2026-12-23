@@ -43,7 +43,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 | Font(s) | Sniglet (titles), Nunito (buttons and text). The Main Menu title is a sticker: Sniglet letters with a dark outline, a white sticker border and a soft shadow |
 | Colours | #FFF7EC cream (panels), #FF7AA8 pink (hearts), #9D8CFF lavender (panels), #FFD23F yellow (stars, score), #F2495C red and #1DB58F green (Christmas theme), #2B2550 dark blue (text). The title and the Main Menu buttons use these colours and change with the menu theme |
 | Backgrounds | Soft pastel colour gradients with white polka dots. Every sticker colour has its own gradient: Christmas (rose and mint), pink (pink, lilac and peach), lavender (baby blue, lavender and pink), yellow (butter, peach and lime) |
-| Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. Play is the one big main button, Settings and Quit are square icon buttons (a gear and a power sign) in the top corners, and every button has a soft shadow |
+| Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. Play is the one big main button, How to Play and Settings are smaller buttons under it, the Sticker Book and Quit are square icon buttons (a book and a power sign) in the top corners, and every button has a soft shadow |
 | Menu themes | Every background colour has its own theme. Cream: red Play, green buttons (Christmas). Pink: lavender Play, pink buttons. Lavender: yellow Play, lavender buttons. Yellow: pink Play, yellow buttons. The Play button always has the colour that stands out most from the background, so it is the first thing you see |
 | Reference resolution | 1920 × 1080, Match 0.5 |
 
@@ -76,7 +76,7 @@ Update the Status column as you work.
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
 | 1 | Splash | Pink polka dot sticker background, logo, tagline, loading bar | Main Menu (auto) | Done |
-| 2 | Main Menu | Title, one big Play button, a How to Play button, Settings, the Sticker Book and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
+| 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, the floating gift box, a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
 | 5 | Game HUD | Timer, hearts, sticker bar, score, Pause button | Pause, Game Over / Win | Wireframed |
