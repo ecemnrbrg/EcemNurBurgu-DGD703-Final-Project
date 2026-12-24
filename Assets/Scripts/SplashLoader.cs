@@ -9,7 +9,8 @@ using UnityEngine.UI;
 /// 1. The logo scales up and fades in, then the tagline fades in.
 /// 2. The loading bar fills from empty to full. While it fills, the page goes through the four theme
 ///    colours: the new colour comes in from the left with a soft edge, and the letters of PEEL PARTY
-///    hop one after the other like a wave and turn into the new colours in the air.
+///    hop one after the other like a wave and turn into the new colours in the air. The small stickers
+///    around the page spin away and the stickers of the new theme pop in.
 ///    It ends on the Christmas colours of the main menu.
 /// 3. When the bar is full, the bar and the logo punch and the text says READY!
 /// 4. The screen fades out into the cream sticker of the main menu, and the main menu opens by itself.
@@ -44,6 +45,11 @@ public class SplashLoader : MonoBehaviour
     [SerializeField] private float wipeDuration = 0.8f;
     [SerializeField] private float letterDelay = 0.06f; // the letters hop one after the other, like a wave
     [SerializeField] private float hopHeight = 70f;
+    [SerializeField] private Image[] stickerSlots;      // small stickers around the page
+    [SerializeField] private Sprite[] themeStickers;    // one sticker for every slot, theme after theme
+    [SerializeField] private float stickerWave = 0.55f; // the left stickers change first, like the colour
+
+    private float[] slotTilt;
 
     [Header("Fade out")]
     [SerializeField] private CanvasGroup fadeOverlay;   // looks like the first main menu background
@@ -58,6 +64,12 @@ public class SplashLoader : MonoBehaviour
         taglineGroup.alpha = 0f;
         loadingBarFill.fillAmount = 0f;
         fadeOverlay.alpha = 0f;
+        slotTilt = new float[stickerSlots.Length];
+        for (int i = 0; i < stickerSlots.Length; i++)
+        {
+            slotTilt[i] = stickerSlots[i].rectTransform.localEulerAngles.z;
+            stickerSlots[i].rectTransform.localScale = Vector3.zero;
+        }
         ShowTheme(0);
     }
 
@@ -69,15 +81,21 @@ public class SplashLoader : MonoBehaviour
         splash.Append(logo.DOScale(1f, logoInDuration).SetEase(Ease.OutBack));
         splash.Join(logoGroup.DOFade(1f, logoInDuration * 0.8f));
         splash.Append(taglineGroup.DOFade(1f, 0.4f));
+        for (int i = 0; i < stickerSlots.Length; i++)
+        {
+            // the first stickers pop in with the logo
+            splash.Insert(0.25f + i * 0.05f, stickerSlots[i].rectTransform.DOScale(1f, 0.4f).SetEase(Ease.OutBack));
+        }
 
         // 2. Loading bar fills, and the colours change on the way
         float fillStart = splash.Duration();
         splash.Append(loadingBarFill.DOFillAmount(1f, fillDuration).SetEase(Ease.InOutQuad));
-        int changes = backgrounds != null ? backgrounds.Length : 0;
+        // pink, lavender, yellow and then Christmas, the colour of the first page of the main menu
+        int changes = backgrounds != null ? backgrounds.Length - 1 : 0;
         for (int i = 1; i <= changes; i++)
         {
-            int theme = i % changes;   // the last change goes back to the first colour
-            float at = fillStart + fillDuration * (i - 0.95f) / changes;
+            int theme = i;
+            float at = fillStart + fillDuration * (i - 0.9f) / changes;
             splash.InsertCallback(at, () => ChangeTheme(theme));
         }
 
@@ -106,6 +124,16 @@ public class SplashLoader : MonoBehaviour
         {
             letterColours[i].color = LetterColour(i, theme);
         }
+        for (int i = 0; i < stickerSlots.Length; i++)
+        {
+            stickerSlots[i].sprite = ThemeSticker(i, theme);
+        }
+    }
+
+    private Sprite ThemeSticker(int slot, int theme)
+    {
+        int index = theme * stickerSlots.Length + slot;
+        return themeStickers != null && index < themeStickers.Length ? themeStickers[index] : null;
     }
 
     private Color LetterColour(int letter, int theme)
@@ -130,6 +158,33 @@ public class SplashLoader : MonoBehaviour
         {
             Hop(i, LetterColour(i, theme), i * letterDelay);
         }
+        for (int i = 0; i < stickerSlots.Length; i++)
+        {
+            SwapSticker(i, ThemeSticker(i, theme));
+        }
+    }
+
+    // the sticker spins away, and the sticker of the new theme pops in at the same place
+    private void SwapSticker(int slot, Sprite next)
+    {
+        Image image = stickerSlots[slot];
+        RectTransform rt = image.rectTransform;
+        float width = ((RectTransform)rt.parent).rect.width;
+        float delay = Mathf.Clamp01((rt.anchoredPosition.x / width) + 0.5f) * stickerWave;
+        float tilt = slotTilt[slot];
+        float spin = slot % 2 == 0 ? 35f : -35f;
+        rt.DOKill(true);
+        Sequence swap = DOTween.Sequence().SetTarget(rt).SetLink(gameObject);
+        swap.AppendInterval(delay);
+        swap.Append(rt.DOScale(0f, 0.2f).SetEase(Ease.InBack));
+        swap.Join(rt.DOLocalRotate(new Vector3(0f, 0f, tilt + spin), 0.2f));
+        swap.AppendCallback(() =>
+        {
+            image.sprite = next;
+            rt.localEulerAngles = new Vector3(0f, 0f, tilt - spin);
+        });
+        swap.Append(rt.DOScale(1f, 0.38f).SetEase(Ease.OutBack));
+        swap.Join(rt.DOLocalRotate(new Vector3(0f, 0f, tilt), 0.38f).SetEase(Ease.OutBack));
     }
 
     private void Hop(int letter, Color colour, float delay)
