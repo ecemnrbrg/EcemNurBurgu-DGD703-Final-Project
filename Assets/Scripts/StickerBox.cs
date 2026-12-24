@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Builds the gift box of a level with its stickers, and handles the input:
+/// - first pull the bow: the ribbon around the box unties and falls off (a click works too),
 /// - pull a sticker with the mouse: it peels off like a real sticker, all the way (a click works too),
 /// - drag next to the box (or with the right button) to turn it freely, A / D and W / S turn it too,
 /// - the mouse wheel zooms in and out, R puts the box back to how it was at the start.
@@ -27,7 +28,11 @@ public class StickerBox : MonoBehaviour
     [SerializeField] private Shader stickerShader;
     [SerializeField] private Texture2D bodyTexture;
     [SerializeField] private Texture2D lidTexture;
+    [SerializeField] private Color bodyColour = new Color(0.11f, 0.71f, 0.56f);   // the box, when it has no texture
     [SerializeField] private Color lidColour = new Color(0.95f, 0.29f, 0.36f);
+    [SerializeField] private Texture2D ribbonTexture;     // empty = no ribbon around the box
+    [SerializeField] private Color knotColour = new Color(1f, 0.73f, 0.16f);
+    [SerializeField] private float pullToUntie = 170f;    // pixels you pull the bow until it comes loose
     [SerializeField] private Sprite backgroundSprite;
     [SerializeField] private Sprite groundShadowSprite;
     [SerializeField] private StickerType[] stickerTypes;
@@ -46,7 +51,9 @@ public class StickerBox : MonoBehaviour
 
     public event Action<StickerPiece> Peeled;
     public event Action<StickerPiece> Ripped;
+    public event Action Untied;                           // the bow came loose
     public bool InputEnabled { get; set; } = true;
+    public bool Tied => ribbon != null && !ribbon.Open;   // no sticker can be peeled while the ribbon is on
     public int Total { get; private set; }
 
     // the four sides (below the lid) and the top of the lid
@@ -57,17 +64,41 @@ public class StickerBox : MonoBehaviour
     };
     private static readonly Vector3[] FaceNormals = { Vector3.back, Vector3.right, Vector3.forward, Vector3.left, Vector3.up };
 
-    // six places on a face, in two rows: stickers next to each other (or above each other) overlap,
-    // so it matters which one is on top
-    private static readonly Vector2[] Places =
+    // where the six stickers of every face are: x, y, size and turn. Every face has its own loose layout,
+    // like stickers that a child put on by hand. On every face three stickers lie partly under another one.
+    private static readonly Vector4[,] Layouts =
     {
-        new Vector2(-0.22f, 0.14f), new Vector2(0f, 0.14f), new Vector2(0.22f, 0.14f),
-        new Vector2(-0.22f, -0.14f), new Vector2(0f, -0.14f), new Vector2(0.22f, -0.14f),
+        {
+            new Vector4(-0.325f, -0.178f, 0.42f, -4), new Vector4(-0.05f, -0.163f, 0.49f, -6),   // front
+            new Vector4(0.37f, 0.079f, 0.554f, 15), new Vector4(0.276f, -0.14f, 0.516f, -14),
+            new Vector4(-0.001f, 0.116f, 0.547f, -24), new Vector4(-0.256f, 0.165f, 0.438f, -14),
+        },
+        {
+            new Vector4(0.3f, -0.19f, 0.481f, -7), new Vector4(-0.325f, 0.027f, 0.546f, 26),   // right
+            new Vector4(0.024f, -0.058f, 0.516f, -20), new Vector4(0.275f, 0.189f, 0.513f, 21),
+            new Vector4(-0.147f, -0.162f, 0.547f, 25), new Vector4(-0.113f, 0.122f, 0.556f, -18),
+        },
+        {
+            new Vector4(0.017f, 0.163f, 0.503f, 26), new Vector4(0.255f, -0.154f, 0.524f, -12),   // back
+            new Vector4(-0.231f, 0.142f, 0.482f, -16), new Vector4(0.353f, 0.096f, 0.494f, -18),
+            new Vector4(-0.299f, -0.111f, 0.516f, 2), new Vector4(-0.114f, -0.175f, 0.492f, -15),
+        },
+        {
+            new Vector4(-0.295f, -0.129f, 0.482f, 15), new Vector4(0.036f, -0.1f, 0.551f, -24),   // left
+            new Vector4(0.358f, -0.182f, 0.462f, 8), new Vector4(-0.244f, 0.161f, 0.503f, -17),
+            new Vector4(0.313f, 0.03f, 0.464f, -8), new Vector4(0.13f, 0.201f, 0.47f, 0),
+        },
+        {
+            new Vector4(0.344f, 0.12f, 0.531f, -15), new Vector4(-0.125f, -0.143f, 0.482f, -18),   // lid
+            new Vector4(-0.305f, 0.253f, 0.545f, -8), new Vector4(0.134f, -0.278f, 0.551f, -1),
+            new Vector4(-0.371f, -0.221f, 0.509f, 16), new Vector4(0.046f, 0.044f, 0.441f, 16),
+        },
     };
     private const float CoverShare = 0.03f;   // 3% of a sticker under another one = covered
 
     private readonly List<StickerPiece> pieces = new List<StickerPiece>();
     private Transform boxRoot;
+    private GiftRibbon ribbon;
     private Quaternion startRotation;
     private Tween shake;
 
@@ -75,6 +106,7 @@ public class StickerBox : MonoBehaviour
     private StickerPiece pressed;    // the sticker the mouse is holding
     private Vector2 grabPoint;       // where that sticker was grabbed, on its face
     private bool pulling;
+    private bool untying;            // the mouse is holding the bow
     private bool turning;
     private Vector2 pressPosition;
     private Vector2 lastPointer;
@@ -126,14 +158,31 @@ public class StickerBox : MonoBehaviour
             spin = Vector2.zero;
             if (!PointerOverUI())
             {
-                pressed = StickerAt(pointer, out grabPoint);
-                turning = pressed == null;
                 pressPosition = pointer;
+                if (Tied)
+                {
+                    // first the ribbon: hold the bow, or turn the box (touching a sticker wiggles the bow)
+                    untying = ribbon.BowAt(viewCamera.ScreenPointToRay(pointer));
+                    turning = !untying;
+                    if (turning && StickerAt(pointer, out _) != null)
+                    {
+                        ribbon.Wiggle();
+                    }
+                }
+                else
+                {
+                    pressed = StickerAt(pointer, out grabPoint);
+                    turning = pressed == null;
+                }
             }
         }
         else if (mouse.leftButton.isPressed)
         {
-            if (pressed != null)
+            if (untying)
+            {
+                PullBow(pointer);
+            }
+            else if (pressed != null)
             {
                 PullSticker(pointer);
             }
@@ -151,7 +200,7 @@ public class StickerBox : MonoBehaviour
         {
             Turn(pointer - lastPointer);
         }
-        else if (!turning)
+        else if (!turning && !untying)
         {
             // after you let go, the box slows down and stops
             spin *= Mathf.Exp(-6f * Time.deltaTime);
@@ -174,16 +223,21 @@ public class StickerBox : MonoBehaviour
         {
             shader = Shader.Find("Sprites/Default");   // never a pink box, even without URP Lit
         }
-        Part("Body", PrimitiveType.Cube, Vector3.zero, Vector3.zero, Vector3.one, MakeMaterial(shader, bodyTexture, Color.white));
+        Part("Body", PrimitiveType.Cube, Vector3.zero, Vector3.zero, Vector3.one,
+             MakeMaterial(shader, bodyTexture, bodyTexture != null ? Color.white : bodyColour));
         Part("LidRim", PrimitiveType.Cube, new Vector3(0f, 0.45f, 0f), Vector3.zero, new Vector3(1.06f, 0.22f, 1.06f),
              MakeMaterial(shader, null, lidColour));
-        // the dotted top of the lid is a flat quad lying on the rim, so its pattern never shows on the edges
+        // the top of the lid is a flat quad lying on the rim, so a pattern on it never shows on the edges
         Part("LidTop", PrimitiveType.Quad, new Vector3(0f, 0.5615f, 0f), new Vector3(90f, 0f, 0f), new Vector3(1.06f, 1.06f, 1f),
-             MakeMaterial(shader, lidTexture, Color.white));
+             MakeMaterial(shader, lidTexture, lidTexture != null ? Color.white : lidColour));
         startRotation = Quaternion.AngleAxis(startPitch, Vector3.right) * Quaternion.AngleAxis(startYaw, Vector3.up);
         boxRoot.localRotation = startRotation;
         BuildBackground();
         BuildStickers();
+        if (ribbonTexture != null)
+        {
+            ribbon = GiftRibbon.Tie(boxRoot, MakeMaterial(shader, ribbonTexture, Color.white), MakeMaterial(shader, null, knotColour), startYaw);
+        }
     }
 
     private static Material MakeMaterial(Shader shader, Texture2D texture, Color colour)
@@ -268,15 +322,13 @@ public class StickerBox : MonoBehaviour
             Vector3 up = face == 4 ? Vector3.forward : Vector3.up;
             anchor.localRotation = Quaternion.LookRotation(-FaceNormals[face], up);
 
-            int count = Mathf.Min(stickersPerFace, Places.Length);
+            int count = Mathf.Min(stickersPerFace, Layouts.GetLength(1));
             int[] order = Shuffle(count, random);
             for (int i = 0; i < count; i++)
             {
                 StickerType type = stickerTypes[typeIndex % stickerTypes.Length];
                 typeIndex++;
-                Vector2 place = Places[i] + new Vector2(Range(random, -0.012f, 0.012f), Range(random, -0.012f, 0.012f));
-                float size = Range(random, 0.48f, 0.52f);
-                float angle = Range(random, -12f, 12f);
+                Vector4 place = Layouts[face, i];
                 if (!materials.TryGetValue(type.sprite, out Material material))
                 {
                     material = new Material(shader) { mainTexture = type.sprite.texture };
@@ -284,7 +336,7 @@ public class StickerBox : MonoBehaviour
                 }
                 StickerPiece piece = new GameObject(type.id).AddComponent<StickerPiece>();
                 piece.transform.SetParent(anchor, false);
-                piece.Setup(type.id, type.sprite, material, face, order[i], place, size, angle);
+                piece.Setup(type.id, type.sprite, material, face, order[i], new Vector2(place.x, place.y), place.z, place.w);
                 pieces.Add(piece);
             }
         }
@@ -308,9 +360,42 @@ public class StickerBox : MonoBehaviour
         return list;
     }
 
-    private static float Range(System.Random random, float min, float max)
+    // ------------------------------------------------------------------ the ribbon
+
+    private void PullBow(Vector2 pointer)
     {
-        return min + (float)random.NextDouble() * (max - min);
+        float amount = (pointer - pressPosition).magnitude / pullToUntie;
+        ribbon.Pull(amount);
+        if (amount >= 1f)
+        {
+            Untie();
+        }
+    }
+
+    // let go of the bow: a click or a long pull unties it, a short pull does not
+    private void ReleaseBow(bool mouseUp, Vector2 pointer)
+    {
+        untying = false;
+        if (ribbon == null || ribbon.Untying)
+        {
+            return;
+        }
+        bool click = (pointer - pressPosition).sqrMagnitude < dragToPeel * dragToPeel;
+        if (mouseUp && (click || ribbon.PullAmount >= finishPeelAt))
+        {
+            Untie();
+        }
+        else
+        {
+            ribbon.LetGo();
+        }
+    }
+
+    private void Untie()
+    {
+        untying = false;
+        ribbon.Untie();
+        Untied?.Invoke();
     }
 
     // ------------------------------------------------------------------ peeling
@@ -346,6 +431,10 @@ public class StickerBox : MonoBehaviour
     // let go of the mouse: a sticker that is peeled far enough comes off, a click peels it too
     private void Release(bool mouseUp, Vector2 pointer = default)
     {
+        if (untying)
+        {
+            ReleaseBow(mouseUp, pointer);
+        }
         if (pressed != null)
         {
             if (pulling)

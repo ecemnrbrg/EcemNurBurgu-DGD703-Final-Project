@@ -5648,10 +5648,14 @@ MonoBehaviour:
   viewCamera: {fileID: 330585545}
   litShader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
   stickerShader: {fileID: 4800000, guid: fd88bc98b930faa767ff97a6714987c1, type: 3}
-  bodyTexture: {fileID: 2800000, guid: aa0c9da39724c98fd68b0f09d1bcfc1d, type: 3}
-  lidTexture: {fileID: 2800000, guid: f748c33e67169c48245c9f1d66c78a6a, type: 3}
+  bodyTexture: {fileID: 0}
+  lidTexture: {fileID: 0}
+  bodyColour: {r: 0.11372549, g: 0.70980394, b: 0.56078434, a: 1}
   lidColour: {r: 0.9490196, g: 0.2862745, b: 0.3607843, a: 1}
-  backgroundSprite: {fileID: 21300000, guid: dc8967cddf030e5266c360f094a8fd2e, type: 3}
+  ribbonTexture: {fileID: 2800000, guid: 8c0d170ff99a85763e93e6aa68474161, type: 3}
+  knotColour: {r: 1, g: 0.73, b: 0.16, a: 1}
+  pullToUntie: 170
+  backgroundSprite: {fileID: 21300000, guid: e18abf79a79e7f5a28d4c1495c3e639c, type: 3}
   groundShadowSprite: {fileID: 21300000, guid: 20d76b8eaa56b50e99f3b2422ba842ee, type: 3}
   stickerTypes:
   - id: Christmas_Santa
@@ -5704,6 +5708,8 @@ MonoBehaviour:
   timerText: {fileID: 421010603}
   pauseButton: {fileID: 854480192}
   banner: {fileID: 1851801464}
+  ribbonHint: PULL THE BOW!
+  ribbonHintY: -320
   pauseOverlay: {fileID: 325960531}
   pauseCard: {fileID: 809749951}
   pauseInfo: {fileID: 740261749}

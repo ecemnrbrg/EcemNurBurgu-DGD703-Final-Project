@@ -8,12 +8,12 @@
 
 ## 1. Concept
 
-My game is Peel Party. In the middle of the screen there is a gift box. The box is full of stickers and the stickers are on top of each other. You turn the box and peel the stickers one by one. But you can only peel the sticker on the top. If you pull a sticker that is under another sticker, it rips. There is only one level.
+My game is Peel Party. In the middle of the screen there is a gift box. The box is full of stickers and the stickers are on top of each other. A ribbon keeps the box closed: first you pull the bow and the ribbon falls off. Then you turn the box and peel the stickers one by one. But you can only peel the sticker on the top. If you pull a sticker that is under another sticker, it rips. There is only one level.
 
 ## 2. Core Mechanic
 
-- **The player:** turns the box and peels the stickers with the mouse.
-- **Win when:** you peel all 30 stickers in 2 minutes.
+- **The player:** opens the ribbon, turns the box and peels the stickers with the mouse.
+- **Win when:** you peel all 30 stickers in 2 minutes. The time starts when the bow is open.
 - **Lose when:** the time is over or 3 stickers rip (you have 3 hearts).
 - **Stars:** 3 stars if no sticker rips, 2 stars after one rip, 1 star after two rips.
 - **On top or under?** A sticker is under another one when at least 3% of it is covered. The game reads the sticker pictures for this, so the rule is the same as what you see.
@@ -22,6 +22,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 
 | Key / Input | Action |
 |---|---|
+| Mouse drag on the bow (or a click) | Open the ribbon at the start of the level |
 | Mouse drag on a sticker (or a click) | Peel the sticker all the way off: it bends and rolls back while you pull |
 | Mouse drag next to the box (or right mouse drag) | Turn the box every way. It keeps turning a little after you let go |
 | Mouse wheel | Zoom in / out |
@@ -47,7 +48,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 |---|---|
 | Font(s) | Sniglet (titles), Nunito (buttons and text). The Main Menu title is a sticker: Sniglet letters with a dark outline, a white sticker border and a soft shadow |
 | Colours | #FFF7EC cream (panels), #FF7AA8 pink (hearts), #9D8CFF lavender (panels), #FFD23F yellow (stars, score), #F2495C red and #1DB58F green (Christmas theme), #2B2550 dark blue (text). The title and the Main Menu buttons use these colours and change with the menu theme |
-| Backgrounds | Soft pastel colour gradients with white polka dots. Every sticker colour has its own gradient: Christmas (rose and mint), pink (pink, lilac and peach), lavender (baby blue, lavender and pink), yellow (butter, peach and lime) |
+| Backgrounds | Soft pastel colour gradients with white polka dots. Every sticker colour has its own gradient: Christmas (rose and mint), pink (pink, lilac and peach), lavender (baby blue, lavender and pink), yellow (butter, peach and lime). Level 1 has its own picture: a soft pastel Christmas room with a tree, a window with snow and a fireplace. It is a bit blurry and lighter than the box, so you always look at the box first. The box is plain red and green without dots, so the stickers are easy to see |
 | Button style | A 3D key in a frame (9-sliced): the frame is the same shape as the key with an even border around it. When you press the button, the key sinks into the frame. Play is the one big main button, How to Play and Settings are smaller buttons under it, the Sticker Book and Quit are square icon buttons (a book and a power sign) in the top corners, and every button has a soft shadow |
 | Button rules | Every button has the same 3 layers (frame, key, front) in one colour and is 9-sliced for its height, so the borders are the same thickness on every button. The key always sinks 16 sprite pixels, and the label is always dark and about 44% of the button height (44 on the 100 px buttons, 36 on the small Quality buttons; only Play is bigger). Square icon buttons (Sticker Book, Quit, Pause, page arrows) follow the same rules |
 | Screen sizes | All 3 canvases use Scale With Screen Size at 1920x1080 with the Expand mode: the whole 1920x1080 design is always on the screen, and on other screen shapes the extra space is added around it (the backgrounds and the menu page stretch to fill it, corner buttons stay in the corners). I checked every element of every screen with a layout script on 16:9, 16:10, 4:3, 21:9, a 19.5:9 phone and 1280x720: nothing leaves the screen and no text is wider than its box |
@@ -76,7 +77,7 @@ Assets/
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
 - Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI_Button_Play.png`, `PauseMenu.cs`)
-- The Game scene has Level 1. The `StickerBox` script builds the gift box and puts 30 stickers on it, and the `PeelGame` script has the rules, the HUD, the Pause panel and the result panel. Every sticker you peel also goes into the Sticker Book.
+- The Game scene has Level 1. The `StickerBox` script builds the gift box and puts 30 stickers on it, every side with its own layout. The `GiftRibbon` script makes the ribbon and the bow, and the `PeelGame` script has the rules, the HUD, the Pause panel and the result panel. Every sticker you peel also goes into the Sticker Book.
 
 ## 7. Screen List
 
@@ -88,10 +89,10 @@ Update the Status column as you work.
 | 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, a floating object in the page's theme (a Christmas tree, a strawberry, a planet or a beach ball), a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
 | 3 | Level Select | A polka dot page in the colour of the Main Menu theme, Level 1 (Christmas Box: open from the start, but its box is only a plain pink shape until you have played it once), 5 locked levels with "Coming soon": every level is a new object covered in stickers (planned: 2 laptop, 3 suitcase, 4 skateboard, 5 guitar, 6 water bottle, things people really put stickers on). The locked cards only show the plain purple shape of the object with a white lock on it, so you can guess but not see it, Back | Game, Main Menu | Done |
 | 4 | Settings | Music and Sounds sliders, Quality as two buttons (Mobile / PC, the one in use is pink), Back | Main Menu | Done |
-| 5 | Game HUD | The gift box with 30 stickers, hearts, the sticker bar with a counter, the timer, the Pause button | Pause, Game Over / Win | Done |
+| 5 | Game HUD | The gift box with 30 stickers and a ribbon in a Christmas room, hearts, the sticker bar with a counter, the timer, the Pause button | Pause, Game Over / Win | Done |
 | 6 | Pause | How many stickers and how much time are left, Resume, Settings (Music and Sounds sliders and Quality, so you can change the music while you play), Restart, Main Menu | Game, Main Menu | Done |
 | 7 | Game Over / Win | YOU WIN!, TIME'S UP! or OUT OF HEARTS!, up to 3 stars, the time left or the stickers you peeled, Restart, Main Menu | Game, Main Menu | Done |
-| 8 | How to Play | Five steps with pictures, written on a lined cream paper sheet so the dark text is easy to read: how to peel; how to turn and zoom the box (W A S D, the arrow keys or dragging, the mouse wheel, R to put it back, with a W A S D key picture); only the top sticker; hearts and time; how to win. A "Made by" line, Back | Main Menu | Done |
+| 8 | How to Play | Five steps with pictures, written on a lined cream paper sheet so the dark text is easy to read: how to open the ribbon and peel; how to turn and zoom the box (W A S D, the arrow keys or dragging, the mouse wheel, R to put it back, with a W A S D key picture); only the top sticker; hearts and time; how to win. A "Made by" line, Back | Main Menu | Done |
 | 9 | Sticker Book | A dark see-through layer over the menu and an album with one page for every theme (Christmas, Sweet, Magic, Summer). The left side shows the theme's name, its big sticker and how many of its 9 stickers you have; the right side has a place for each sticker (a sticker you don't have yet is a faint shape). Arrow buttons turn the page, Back. You only get a sticker by peeling it in a level, so for now only the Christmas page can be filled | Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
@@ -122,11 +123,12 @@ At least 5 different effects across the project.
 | 16 | Sticker bar | Fills up when the sticker arrives, and the Santa icon punches | Sticker peeled | DOFillAmount, DOPunchScale | Done |
 | 17 | Heart | Shakes, gets smaller and fades. The sticker lifts a tiny bit, shakes and flashes red, and the box shakes a little | Sticker rips | DOShakeRotation, DOScale, DOFade, DOTween.To, DOShakePosition | Done |
 | 18 | Win stars | Pop in one by one | Win | DOScale + SetDelay | Done |
-| 19 | Start banner | "PEEL ALL THE STICKERS!" pops in, waits and fades out | Level starts | Sequence, DOScale, DOFade | Done |
+| 19 | Start banners | "PULL THE BOW!" pops in and breathes under the box. When the ribbon opens, "PEEL ALL THE STICKERS!" pops in, waits and fades out | Level starts / ribbon opens | Sequence, DOScale, DOFade | Done |
 | 20 | Timer | Turns red and jumps every second | Last 10 seconds | DOPunchScale | Done |
 | 21 | Pause and result panels | The dark background fades in and the card pops | Pause, win or lose | DOFade, DOScale | Done |
 | 22 | Gift box | Keeps turning a little and slows down after you let go, the zoom is smooth, and R turns it back to the start | Turn / mouse wheel / R | DOLocalRotateQuaternion | Done |
 | 23 | Music | The menus play the menu music. When Level 1 starts, it fades into a slow Christmas waltz on a music box, and it fades back when you go to the menu | Scene changes | Coroutine (volume fade) | Done |
+| 24 | Ribbon | The bow breathes a little. When you pull it, its loops get smaller and its ends get longer, and it jumps back if you let go too early. When it is open, the four bands open like a flower and fall down. If you touch a sticker first, the bow wiggles | Pull / click the bow | DOTween.To, DOScale, DOMove, DOPunchRotation, Sequence | Done |
 
 ## 9. Playtest
 

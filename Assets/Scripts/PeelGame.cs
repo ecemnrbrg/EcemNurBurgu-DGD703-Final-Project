@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// The rules of a level: you have 2 minutes and 3 hearts to peel every sticker off the box.
+/// The rules of a level: first pull the bow to open the ribbon of the box. Then you have 2 minutes and 3 hearts to peel every sticker off the box.
 /// Pulling a sticker that is under another one rips it and costs a heart.
 /// It also runs the HUD (hearts, sticker bar, timer), the pause panel and the result panel,
 /// and every sticker you peel goes into the Sticker Book.
@@ -25,6 +25,8 @@ public class PeelGame : MonoBehaviour
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private Button pauseButton;
     [SerializeField] private CanvasGroup banner;
+    [SerializeField] private string ribbonHint = "PULL THE BOW!";
+    [SerializeField] private float ribbonHintY = -320f;   // under the box, so the bow stays free
 
     [Header("Pause")]
     [SerializeField] private CanvasGroup pauseOverlay;
@@ -56,6 +58,8 @@ public class PeelGame : MonoBehaviour
     private bool playing;
     private bool paused;
     private int lastSecond = -1;
+    private string goalText;      // the text and the place of the banner in the scene
+    private Vector2 goalPosition;
 
     private void Awake()
     {
@@ -70,6 +74,7 @@ public class PeelGame : MonoBehaviour
     {
         box.Peeled += OnPeeled;
         box.Ripped += OnRipped;
+        box.Untied += OnUntied;
         pauseButton.onClick.AddListener(Pause);
         resumeButton.onClick.AddListener(Resume);
         pauseRestartButton.onClick.AddListener(Restart);
@@ -87,6 +92,7 @@ public class PeelGame : MonoBehaviour
     {
         box.Peeled -= OnPeeled;
         box.Ripped -= OnRipped;
+        box.Untied -= OnUntied;
         pauseButton.onClick.RemoveListener(Pause);
         resumeButton.onClick.RemoveListener(Resume);
         pauseRestartButton.onClick.RemoveListener(Restart);
@@ -107,7 +113,14 @@ public class PeelGame : MonoBehaviour
         PlayerPrefs.Save();
         UpdateBar(false);
         UpdateTimer();
-        ShowBanner();
+        if (box.Tied)
+        {
+            ShowRibbonHint();
+        }
+        else
+        {
+            ShowBanner();
+        }
     }
 
     private void Update()
@@ -128,9 +141,9 @@ public class PeelGame : MonoBehaviour
                 Pause();
             }
         }
-        if (!playing || paused)
+        if (!playing || paused || box.Tied)
         {
-            return;
+            return;   // the time starts when the ribbon is off the box
         }
         timeLeft -= Time.deltaTime;
         if (timeLeft <= 0f)
@@ -150,6 +163,16 @@ public class PeelGame : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ the rules
+
+    private void OnUntied()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayPeel();
+        }
+        HideRibbonHint();
+        ShowBanner();
+    }
 
     private void OnPeeled(StickerPiece piece)
     {
@@ -346,6 +369,38 @@ public class PeelGame : MonoBehaviour
         }
         barIcon.DOKill(true);
         barIcon.DOPunchScale(Vector3.one * 0.3f, 0.3f, 6, 0.6f).SetUpdate(true).SetLink(barIcon.gameObject);
+    }
+
+    // "PULL THE BOW!" stays under the box until the bow comes loose
+    private void ShowRibbonHint()
+    {
+        TMP_Text label = banner != null ? banner.GetComponent<TMP_Text>() : null;
+        if (label == null)
+        {
+            return;
+        }
+        RectTransform rt = label.rectTransform;
+        goalText = label.text;
+        goalPosition = rt.anchoredPosition;
+        label.text = ribbonHint;
+        rt.anchoredPosition = new Vector2(goalPosition.x, ribbonHintY);
+        banner.alpha = 1f;
+        banner.blocksRaycasts = false;
+        rt.localScale = Vector3.zero;
+        rt.DOScale(1f, 0.45f).SetEase(Ease.OutBack).SetLink(banner.gameObject)
+            .OnComplete(() => rt.DOScale(1.06f, 0.6f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetLink(banner.gameObject));
+    }
+
+    private void HideRibbonHint()
+    {
+        TMP_Text label = banner != null ? banner.GetComponent<TMP_Text>() : null;
+        if (label == null || goalText == null)
+        {
+            return;
+        }
+        label.rectTransform.DOKill();
+        label.text = goalText;
+        label.rectTransform.anchoredPosition = goalPosition;
     }
 
     private void ShowBanner()
