@@ -8,6 +8,7 @@ using UnityEngine.UI;
 /// peel off with it. The page under it has its own copy of them in the next theme's colours, and after
 /// the peel the real title and buttons take those colours.
 /// The Play button always gets the colour that stands out most from the background.
+/// The panels (Settings, How to Play, Sticker Book) take the colour of the page too, with their own ribbon and Back button colours.
 /// </summary>
 public class MenuTheme : MonoBehaviour
 {
@@ -28,6 +29,9 @@ public class MenuTheme : MonoBehaviour
         public ButtonSprites mainButton;     // Play
         public ButtonSprites otherButtons;   // Settings and Quit
         public Sprite heroObject;            // the big object on the right of the page
+        public Sprite panel;                 // the panel sticker in this colour
+        public Sprite ribbon;                // the ribbon on top of the panels
+        public ButtonSprites panelButtons;   // Back in the panels
     }
 
     [Serializable]
@@ -48,6 +52,9 @@ public class MenuTheme : MonoBehaviour
     [SerializeField] private Graphic nextSecondWord;
     [SerializeField] private ThemedButton[] nextButtons;
     [SerializeField] private Image nextHero;
+    [SerializeField] private Image[] panels;           // the panels and their ribbons and Back buttons
+    [SerializeField] private Image[] ribbons;
+    [SerializeField] private ThemedButton[] panelButtons;
     [SerializeField] private Theme[] themes;           // one for each background colour, in the same order
 
     private void OnEnable()
@@ -81,6 +88,29 @@ public class MenuTheme : MonoBehaviour
         Theme nextTheme = themes[(colourIndex + 1) % themes.Length];
         SetLook(firstWord, secondWord, buttons, hero, theme);
         SetLook(nextFirstWord, nextSecondWord, nextButtons, nextHero, nextTheme);
+        SetPanels(theme);
+    }
+
+    private void SetPanels(Theme theme)
+    {
+        foreach (Image panel in panels)
+        {
+            SetSprite(panel, theme.panel);
+        }
+        foreach (Image ribbon in ribbons)
+        {
+            SetSprite(ribbon, theme.ribbon);
+        }
+        foreach (ThemedButton button in panelButtons)
+        {
+            if (theme.panelButtons == null)
+            {
+                break;
+            }
+            SetSprite(button.frame, theme.panelButtons.frame);
+            SetSprite(button.key, theme.panelButtons.key);
+            SetSprite(button.front, theme.panelButtons.front);
+        }
     }
 
     private static void SetLook(Graphic first, Graphic second, ThemedButton[] themedButtons, Image heroImage, Theme theme)
