@@ -270,6 +270,10 @@ public class StickerBook : MonoBehaviour
 
     private static void SetAlpha(Graphic graphic, float alpha)
     {
+        if (graphic == null)
+        {
+            return;
+        }
         Color c = graphic.color;
         c.a = alpha;
         graphic.color = c;

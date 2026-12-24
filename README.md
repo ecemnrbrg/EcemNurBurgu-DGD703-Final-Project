@@ -90,7 +90,7 @@ Update the Status column as you work.
 | 6 | Pause | How many stickers and how much time are left, Resume, Settings (Music and Sounds sliders and Quality, so you can change the music while you play), Restart, Main Menu | Game, Main Menu | Done |
 | 7 | Game Over / Win | YOU WIN!, TIME'S UP! or OUT OF HEARTS!, up to 3 stars, the time left or the stickers you peeled, Restart, Main Menu | Game, Main Menu | Done |
 | 8 | How to Play | Four steps with pictures (how to peel and turn the box, only the top sticker, hearts and time, how to win), a "Made by" line, Back | Main Menu | Done |
-| 9 | Sticker Book | An album with one page for every theme (Christmas, Sweet, Magic, Summer). The left side shows the theme's name, its big sticker and how many of its 9 stickers you have; the right side has a place for each sticker (a sticker you don't have yet is a faint shape). Arrow buttons turn the page, Back. You only get a sticker by peeling it in a level, so for now only the Christmas page can be filled | Main Menu | Done |
+| 9 | Sticker Book | A dark see-through layer over the menu and an album with one page for every theme (Christmas, Sweet, Magic, Summer). The left side shows the theme's name, its big sticker and how many of its 9 stickers you have; the right side has a place for each sticker (a sticker you don't have yet is a faint shape). Arrow buttons turn the page, Back. You only get a sticker by peeling it in a level, so for now only the Christmas page can be filled | Main Menu | Done |
 
 Status: Planned / Wireframed / In Unity / Done
 
