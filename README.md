@@ -82,7 +82,7 @@ Update the Status column as you work.
 
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
-| 1 | Splash | Polka dot sticker background, the PEEL and PARTY title stickers, tagline, loading bar | Main Menu (auto) | Done |
+| 1 | Splash | Polka dot sticker background, PEEL PARTY as nine letter stickers, tagline, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, a floating object in the page's theme (a Christmas tree, a strawberry, a planet or a beach ball), a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Music and Sounds sliders, Quality as two buttons (Mobile / PC, the one in use is pink), Back | Main Menu | Done |
@@ -104,7 +104,7 @@ At least 5 different effects across the project.
 | 2 | All buttons | The key sinks into its frame with a click sound, then springs back up | Press / release | DOAnchorPos | Done |
 | 3 | Title | Breathing | Always (loop) | DOScale + Yoyo | Done |
 | 4 | Splash logo | Scales up and fades in | Scene start | DOScale, DOFade | Done |
-| 4b | Splash colours | While the bar fills, the page goes through the four theme colours (pink, lavender, yellow, Christmas). Every time, the PEEL sticker and then the PARTY sticker peel off from a corner: they roll up, you see their white back and a soft shadow, and new stickers in the new colours are under them | Bar is filling | Sequence, DOTween.To (peel amount), DOFade, DOPunchScale, a mesh effect that rolls the UI image (UIPeel) | Done |
+| 4b | Splash colours | While the bar fills, the page goes through the four theme colours (pink, lavender, yellow, Christmas). The new colour comes in from the left with a soft edge, and the nine letters of PEEL PARTY hop one after the other like a wave: they crouch, jump, tilt, land with a squash, and their colour flows round the colour wheel into the new one while they are in the air | Bar is filling | Sequence, DOAnchorPosY, DOScale, DOLocalRotate, DOTween.To (hue blend), a soft wipe mesh effect (UISoftWipe) | Done |
 | 5 | Splash bar | Fills, then the bar and the logo punch | Scene start | DOFillAmount, DOPunchScale | Done |
 | 6 | Splash screen | Fades into the first sticker of the Main Menu (the Christmas one), then the Main Menu opens | Bar is full | DOFade | Done |
 | 7 | Settings, How to Play and Sticker Book panels | Pop in and fade in, close faster | Open / close | DOScale, DOFade | Done |

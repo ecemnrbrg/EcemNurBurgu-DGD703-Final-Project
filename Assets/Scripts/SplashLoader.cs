@@ -8,8 +8,9 @@ using UnityEngine.UI;
 /// Plays the splash screen:
 /// 1. The logo scales up and fades in, then the tagline fades in.
 /// 2. The loading bar fills from empty to full. While it fills, the page goes through the four theme
-///    colours, and every time the PEEL and PARTY stickers peel off one after the other and show
-///    new stickers in the new colours under them. It ends on the Christmas colours of the main menu.
+///    colours: the new colour comes in from the left with a soft edge, and the letters of PEEL PARTY
+///    hop one after the other like a wave and turn into the new colours in the air.
+///    It ends on the Christmas colours of the main menu.
 /// 3. When the bar is full, the bar and the logo punch and the text says READY!
 /// 4. The screen fades out into the cream sticker of the main menu, and the main menu opens by itself.
 /// </summary>
@@ -25,24 +26,24 @@ public class SplashLoader : MonoBehaviour
     [SerializeField] private Image loadingBarFill;
     [SerializeField] private RectTransform loadingBar;
     [SerializeField] private TMP_Text loadingText;
-    [SerializeField] private float fillDuration = 3.4f;
+    [SerializeField] private float fillDuration = 3.6f;
     [SerializeField] private float punchStrength = 0.08f;
     [SerializeField] private float punchDuration = 0.35f;
 
-    [Header("Colours and title stickers")]
+    [Header("Colours and title letters")]
     [SerializeField] private Image background;          // the page colour
-    [SerializeField] private Image backgroundNext;      // the next colour fades in on top of it
+    [SerializeField] private Image backgroundNext;      // the next colour comes in on top of it, from left to right
+    [SerializeField] private UISoftWipe backgroundWipe; // gives that a soft edge
     [SerializeField] private Sprite[] backgrounds;      // one for each theme, in the order they are shown
-    [SerializeField] private Image peelTop;             // the PEEL sticker on top (it peels off)
-    [SerializeField] private Image peelUnder;           // the PEEL sticker under it (the next colour)
-    [SerializeField] private UIPeel peelEffect;
-    [SerializeField] private Sprite[] peelWords;        // PEEL in every theme colour
-    [SerializeField] private Image partyTop;
-    [SerializeField] private Image partyUnder;
-    [SerializeField] private UIPeel partyEffect;
-    [SerializeField] private Sprite[] partyWords;
-    [SerializeField] private float peelDuration = 0.6f;
-    [SerializeField] private float partyDelay = 0.18f;   // PARTY peels a moment after PEEL
+    [SerializeField] private RectTransform[] letterWhites;    // every letter of PEEL PARTY is its own sticker,
+    [SerializeField] private RectTransform[] letterOutlines;  // in three layers, so a white border never
+    [SerializeField] private Image[] letterColours;           // covers the dark outline of the letter next to it
+    [SerializeField] private int peelLetters = 4;       // the first 4 letters are PEEL, the rest are PARTY
+    [SerializeField] private Color[] peelColours;       // the colour of PEEL in every theme
+    [SerializeField] private Color[] partyColours;
+    [SerializeField] private float wipeDuration = 0.8f;
+    [SerializeField] private float letterDelay = 0.06f; // the letters hop one after the other, like a wave
+    [SerializeField] private float hopHeight = 70f;
 
     [Header("Fade out")]
     [SerializeField] private CanvasGroup fadeOverlay;   // looks like the first main menu background
@@ -76,7 +77,7 @@ public class SplashLoader : MonoBehaviour
         for (int i = 1; i <= changes; i++)
         {
             int theme = i % changes;   // the last change goes back to the first colour
-            float at = fillStart + fillDuration * (i - 0.9f) / changes;
+            float at = fillStart + fillDuration * (i - 0.95f) / changes;
             splash.InsertCallback(at, () => ChangeTheme(theme));
         }
 
@@ -92,7 +93,7 @@ public class SplashLoader : MonoBehaviour
         splash.SetLink(gameObject);
     }
 
-    // everything in one theme, with nothing peeling
+    // everything in one theme
     private void ShowTheme(int theme)
     {
         if (backgrounds == null || backgrounds.Length == 0)
@@ -100,56 +101,71 @@ public class SplashLoader : MonoBehaviour
             return;
         }
         background.sprite = backgrounds[theme];
-        SetAlpha(backgroundNext, 0f);
-        peelTop.sprite = peelWords[theme];
-        peelUnder.sprite = peelWords[theme];
-        partyTop.sprite = partyWords[theme];
-        partyUnder.sprite = partyWords[theme];
-        peelEffect.Amount = 0f;
-        partyEffect.Amount = 0f;
+        backgroundWipe.Progress = 0f;
+        for (int i = 0; i < letterColours.Length; i++)
+        {
+            letterColours[i].color = LetterColour(i, theme);
+        }
     }
 
-    // the next colour fades in, and the title stickers peel off one after the other
+    private Color LetterColour(int letter, int theme)
+    {
+        return letter < peelLetters ? peelColours[theme] : partyColours[theme];
+    }
+
+    // the next colour comes in from the left with a soft edge, and the letters hop in a wave with it
     private void ChangeTheme(int theme)
     {
         backgroundNext.sprite = backgrounds[theme];
-        backgroundNext.DOKill();
-        SetAlpha(backgroundNext, 0f);
-        backgroundNext.DOFade(1f, peelDuration).SetEase(Ease.InOutSine).SetLink(gameObject).OnComplete(() =>
+        DOTween.Kill(backgroundWipe);
+        backgroundWipe.Progress = 0f;
+        DOTween.To(() => backgroundWipe.Progress, p => backgroundWipe.Progress = p, 1f, wipeDuration)
+            .SetEase(Ease.InOutSine).SetTarget(backgroundWipe).SetLink(gameObject)
+            .OnComplete(() =>
+            {
+                background.sprite = backgrounds[theme];
+                backgroundWipe.Progress = 0f;
+            });
+        for (int i = 0; i < letterColours.Length; i++)
         {
-            background.sprite = backgrounds[theme];
-            SetAlpha(backgroundNext, 0f);
-        });
-        PeelOff(peelTop, peelUnder, peelEffect, peelWords[theme], 0f);
-        PeelOff(partyTop, partyUnder, partyEffect, partyWords[theme], partyDelay);
+            Hop(i, LetterColour(i, theme), i * letterDelay);
+        }
     }
 
-    private void PeelOff(Image top, Image under, UIPeel effect, Sprite next, float delay)
+    private void Hop(int letter, Color colour, float delay)
     {
-        under.sprite = next;
-        DOTween.Kill(effect);
-        top.DOKill();
-        top.rectTransform.localScale = Vector3.one;
-        under.rectTransform.localScale = Vector3.one;
-        Sequence peel = DOTween.Sequence().SetTarget(effect).SetLink(gameObject);
-        peel.AppendInterval(delay);
-        peel.Append(DOTween.To(() => effect.Amount, a => effect.Amount = a, 1f, peelDuration).SetEase(Ease.InSine));
-        peel.Insert(delay + peelDuration * 0.65f, top.DOFade(0f, peelDuration * 0.35f));
-        peel.AppendCallback(() =>
+        RectTransform[] layers = { letterWhites[letter], letterOutlines[letter], letterColours[letter].rectTransform };
+        float tilt = letter % 2 == 0 ? -8f : 8f;
+        foreach (RectTransform layer in layers)
         {
-            // the new sticker is now the top one, ready to peel next time
-            top.sprite = next;
-            effect.Amount = 0f;
-            SetAlpha(top, 1f);
-        });
-        peel.Append(top.rectTransform.DOPunchScale(Vector3.one * 0.04f, 0.25f, 6, 0.5f));
-        peel.Join(under.rectTransform.DOPunchScale(Vector3.one * 0.04f, 0.25f, 6, 0.5f));
+            layer.DOKill(true);
+            Vector2 home = layer.anchoredPosition;
+            Sequence hop = DOTween.Sequence().SetTarget(layer).SetLink(gameObject);
+            hop.AppendInterval(delay);
+            hop.Append(layer.DOScale(new Vector3(1.12f, 0.82f, 1f), 0.08f).SetEase(Ease.OutQuad));       // crouch
+            hop.Append(layer.DOAnchorPosY(home.y + hopHeight, 0.24f).SetEase(Ease.OutQuad));            // up
+            hop.Join(layer.DOScale(new Vector3(0.94f, 1.08f, 1f), 0.24f));
+            hop.Join(layer.DOLocalRotate(new Vector3(0f, 0f, tilt), 0.24f));
+            hop.Append(layer.DOAnchorPosY(home.y, 0.22f).SetEase(Ease.InQuad));                         // down
+            hop.Join(layer.DOScale(Vector3.one, 0.22f));
+            hop.Join(layer.DOLocalRotate(Vector3.zero, 0.22f));
+            hop.Append(layer.DOScale(new Vector3(1.16f, 0.8f, 1f), 0.07f).SetEase(Ease.OutQuad));       // land: squash
+            hop.Append(layer.DOScale(Vector3.one, 0.22f).SetEase(Ease.OutBack));
+        }
+        // the colour flows into the new one while the letter is in the air. It goes round the colour wheel
+        // (lavender, pink, orange, yellow...), so it never turns grey on the way
+        Image fill = letterColours[letter];
+        DOTween.Kill(fill);
+        Color from = fill.color;
+        DOTween.To(() => 0f, t => fill.color = BlendHue(from, colour, t), 1f, 0.5f)
+            .SetDelay(delay + 0.05f).SetEase(Ease.InOutSine).SetTarget(fill).SetLink(gameObject);
     }
 
-    private static void SetAlpha(Graphic graphic, float alpha)
+    private static Color BlendHue(Color from, Color to, float t)
     {
-        Color c = graphic.color;
-        c.a = alpha;
-        graphic.color = c;
+        Color.RGBToHSV(from, out float h1, out float s1, out float v1);
+        Color.RGBToHSV(to, out float h2, out float s2, out float v2);
+        float hue = Mathf.Repeat(h1 + Mathf.DeltaAngle(h1 * 360f, h2 * 360f) / 360f * t, 1f);
+        return Color.HSVToRGB(hue, Mathf.Lerp(s1, s2, t), Mathf.Lerp(v1, v2, t));
     }
 }
