@@ -8,7 +8,8 @@ using UnityEngine.UI;
 /// peel off with it. The page under it has its own copy of them in the next theme's colours, and after
 /// the peel the real title and buttons take those colours.
 /// The Play button always gets the colour that stands out most from the background.
-/// The panels (Settings, How to Play, Sticker Book) take the colour of the page too, with their own ribbon and Back button colours.
+/// The panels (Settings, How to Play, Sticker Book) take the colour of the page too, with their own ribbon and Back button colours,
+/// and so does the polka dot page behind Select Level.
 /// </summary>
 public class MenuTheme : MonoBehaviour
 {
@@ -32,6 +33,7 @@ public class MenuTheme : MonoBehaviour
         public Sprite panel;                 // the panel sticker in this colour
         public Sprite ribbon;                // the ribbon on top of the panels
         public Sprite sliderFill;            // the full part of the Settings sliders (same colour as the ribbon)
+        public Sprite pageGradient;          // the colour of the Select Level page
         public ButtonSprites panelButtons;   // Back in the panels
     }
 
@@ -57,6 +59,7 @@ public class MenuTheme : MonoBehaviour
     [SerializeField] private Image[] ribbons;
     [SerializeField] private ThemedButton[] panelButtons;
     [SerializeField] private Image[] sliderFills;
+    [SerializeField] private Image[] pageGradients;    // the polka dot page behind Select Level
     [SerializeField] private Theme[] themes;           // one for each background colour, in the same order
 
     private void OnEnable()
@@ -106,6 +109,10 @@ public class MenuTheme : MonoBehaviour
         foreach (Image fill in sliderFills)
         {
             SetSprite(fill, theme.sliderFill);
+        }
+        foreach (Image page in pageGradients)
+        {
+            SetSprite(page, theme.pageGradient);
         }
         foreach (ThemedButton button in panelButtons)
         {
