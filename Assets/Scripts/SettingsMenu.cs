@@ -1,83 +1,147 @@
-using System.Collections.Generic;
+using System;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The controls in the settings panel:
-/// Volume slider (all sounds), Music toggle (music on/off) and Quality dropdown.
+/// The controls in the settings panel: a Music slider, a Sounds slider (clicks and peels),
+/// two Quality buttons (the one in use is pink) and a button that empties the Sticker Book.
 /// Every change is saved with PlayerPrefs, so it is still there next time.
 /// </summary>
 public class SettingsMenu : MonoBehaviour
 {
     private const string QualityKey = "Quality";
 
-    [SerializeField] private Slider volumeSlider;
-    [SerializeField] private Toggle musicToggle;
-    [SerializeField] private TMP_Dropdown qualityDropdown;
-    [SerializeField] private RectTransform musicCheckmark;
+    [Serializable]
+    public class ButtonLook
+    {
+        public Sprite frame;
+        public Sprite key;
+        public Sprite front;
+    }
+
+    [Serializable]
+    public class QualityButton
+    {
+        public Button button;
+        public Image frame;
+        public Image key;
+        public Image front;
+        public TMP_Text label;
+    }
+
+    [SerializeField] private Slider musicSlider;
+    [SerializeField] private Slider soundSlider;
+    [SerializeField] private QualityButton[] qualityButtons;   // one for each quality level, in order
+    [SerializeField] private ButtonLook selectedLook;          // pink: the quality in use
+    [SerializeField] private ButtonLook normalLook;
+    [SerializeField] private Button resetButton;
+    [SerializeField] private TMP_Text resetLabel;
+    [SerializeField] private StickerBook stickerBook;
+
+    private bool askingToReset;
 
     private void Awake()
     {
-        // Volume
-        float volume = PlayerPrefs.GetFloat(AudioManager.VolumeKey, 0.8f);
-        AudioListener.volume = volume;
-        volumeSlider.SetValueWithoutNotify(volume);
+        musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(AudioManager.MusicVolumeKey, 0.8f));
+        soundSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(AudioManager.SoundVolumeKey, 1f));
 
-        // Music
-        bool musicOn = PlayerPrefs.GetInt(AudioManager.MusicKey, 1) == 1;
-        musicToggle.SetIsOnWithoutNotify(musicOn);
-
-        // Quality: the list shows the quality levels of the project
-        qualityDropdown.ClearOptions();
-        qualityDropdown.AddOptions(new List<string>(QualitySettings.names));
-        int quality = PlayerPrefs.GetInt(QualityKey, QualitySettings.GetQualityLevel());
-        quality = Mathf.Clamp(quality, 0, QualitySettings.names.Length - 1);
+        // Quality: one button for each quality level of the project
+        string[] names = QualitySettings.names;
+        for (int i = 0; i < qualityButtons.Length; i++)
+        {
+            qualityButtons[i].label.text = i < names.Length ? names[i].ToUpper() : "";
+        }
+        int quality = Mathf.Clamp(PlayerPrefs.GetInt(QualityKey, QualitySettings.GetQualityLevel()), 0, names.Length - 1);
         QualitySettings.SetQualityLevel(quality, true);
-        qualityDropdown.SetValueWithoutNotify(quality);
+        ShowQuality(quality);
     }
 
     private void OnEnable()
     {
-        volumeSlider.onValueChanged.AddListener(SetVolume);
-        musicToggle.onValueChanged.AddListener(SetMusic);
-        qualityDropdown.onValueChanged.AddListener(SetQuality);
+        musicSlider.onValueChanged.AddListener(SetMusic);
+        soundSlider.onValueChanged.AddListener(SetSounds);
+        for (int i = 0; i < qualityButtons.Length; i++)
+        {
+            int index = i;
+            qualityButtons[i].button.onClick.AddListener(() => SetQuality(index));
+        }
+        resetButton.onClick.AddListener(ResetStickers);
+        askingToReset = false;
+        resetLabel.text = "RESET";
     }
 
     private void OnDisable()
     {
-        volumeSlider.onValueChanged.RemoveListener(SetVolume);
-        musicToggle.onValueChanged.RemoveListener(SetMusic);
-        qualityDropdown.onValueChanged.RemoveListener(SetQuality);
+        musicSlider.onValueChanged.RemoveListener(SetMusic);
+        soundSlider.onValueChanged.RemoveListener(SetSounds);
+        foreach (QualityButton q in qualityButtons)
+        {
+            q.button.onClick.RemoveAllListeners();
+        }
+        resetButton.onClick.RemoveListener(ResetStickers);
+        DOTween.Kill(this);
     }
 
-    public void SetVolume(float volume)
-    {
-        AudioListener.volume = volume;
-        PlayerPrefs.SetFloat(AudioManager.VolumeKey, volume);
-    }
-
-    public void SetMusic(bool on)
+    public void SetMusic(float volume)
     {
         if (AudioManager.Instance != null)
         {
-            AudioManager.Instance.SetMusicOn(on);
+            AudioManager.Instance.SetMusicVolume(volume);
         }
-        PlayerPrefs.SetInt(AudioManager.MusicKey, on ? 1 : 0);
+        PlayerPrefs.SetFloat(AudioManager.MusicVolumeKey, volume);
+    }
 
-        // The checkmark pops in when the music is turned on
-        if (on && musicCheckmark != null)
+    public void SetSounds(float volume)
+    {
+        if (AudioManager.Instance != null)
         {
-            musicCheckmark.DOKill();
-            musicCheckmark.localScale = Vector3.zero;
-            musicCheckmark.DOScale(1f, 0.3f).SetEase(Ease.OutBack).SetUpdate(true);
+            AudioManager.Instance.SetSoundVolume(volume);
         }
+        PlayerPrefs.SetFloat(AudioManager.SoundVolumeKey, volume);
     }
 
     public void SetQuality(int index)
     {
+        if (index >= QualitySettings.names.Length)
+        {
+            return;
+        }
         QualitySettings.SetQualityLevel(index, true);
         PlayerPrefs.SetInt(QualityKey, index);
+        ShowQuality(index);
+    }
+
+    // the button of the quality in use is pink, the other one is lavender
+    private void ShowQuality(int index)
+    {
+        for (int i = 0; i < qualityButtons.Length; i++)
+        {
+            ButtonLook look = i == index ? selectedLook : normalLook;
+            qualityButtons[i].frame.sprite = look.frame;
+            qualityButtons[i].key.sprite = look.key;
+            qualityButtons[i].front.sprite = look.front;
+        }
+    }
+
+    // the first click asks "SURE?", a second click in 3 seconds empties the Sticker Book
+    private void ResetStickers()
+    {
+        DOTween.Kill(this);
+        if (!askingToReset)
+        {
+            askingToReset = true;
+            resetLabel.text = "SURE?";
+            DOVirtual.DelayedCall(3f, () => { askingToReset = false; resetLabel.text = "RESET"; }, true).SetTarget(this);
+            return;
+        }
+        askingToReset = false;
+        if (stickerBook != null)
+        {
+            stickerBook.ResetAll();
+        }
+        resetLabel.text = "DONE!";
+        DOVirtual.DelayedCall(1.5f, () => resetLabel.text = "RESET", true).SetTarget(this);
     }
 }

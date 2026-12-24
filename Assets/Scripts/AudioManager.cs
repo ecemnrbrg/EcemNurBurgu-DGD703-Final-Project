@@ -3,12 +3,12 @@ using UnityEngine;
 /// <summary>
 /// Plays the background music, the button click sound and the peel sound.
 /// It is in the Splash scene and stays alive in every scene after it.
-/// The volume and music on/off are saved with PlayerPrefs.
+/// The music volume and the sound volume are saved with PlayerPrefs.
 /// </summary>
 public class AudioManager : MonoBehaviour
 {
-    public const string VolumeKey = "Volume";
-    public const string MusicKey = "MusicOn";
+    public const string MusicVolumeKey = "MusicVolume";
+    public const string SoundVolumeKey = "SoundVolume";
 
     public static AudioManager Instance { get; private set; }
 
@@ -48,14 +48,23 @@ public class AudioManager : MonoBehaviour
         peelSource.volume = clickVolume;
 
         // Load the saved settings
-        AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
-        musicSource.mute = PlayerPrefs.GetInt(MusicKey, 1) == 0;
+        AudioListener.volume = 1f;
+        SetMusicVolume(PlayerPrefs.GetFloat(MusicVolumeKey, 0.8f));
+        SetSoundVolume(PlayerPrefs.GetFloat(SoundVolumeKey, 1f));
         musicSource.Play();
     }
 
-    public void SetMusicOn(bool on)
+    /// <summary>0 = no music, 1 = full music.</summary>
+    public void SetMusicVolume(float volume)
     {
-        musicSource.mute = !on;
+        musicSource.volume = musicVolume * volume;
+    }
+
+    /// <summary>0 = no click and peel sounds, 1 = full.</summary>
+    public void SetSoundVolume(float volume)
+    {
+        sfxSource.volume = clickVolume * volume;
+        peelSource.volume = clickVolume * volume;
     }
 
     public void PlayClick()

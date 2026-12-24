@@ -50,7 +50,7 @@ My game is Peel Party. In the middle of the screen there is a gift box. The box 
 | Backgrounds | Soft pastel colour gradients with white polka dots. Every sticker colour has its own gradient: Christmas (rose and mint), pink (pink, lilac and peach), lavender (baby blue, lavender and pink), yellow (butter, peach and lime) |
 | Button style | A 3D key on a frame (9-sliced). When you press the button, the key sinks into the frame. Play is the one big main button, How to Play and Settings are smaller buttons under it, the Sticker Book and Quit are square icon buttons (a book and a power sign) in the top corners, and every button has a soft shadow |
 | Menu themes | Every background colour has its own theme. Cream: red Play, green buttons (Christmas). Pink: lavender Play, pink buttons. Lavender: yellow Play, lavender buttons. Yellow: pink Play, yellow buttons. The Play button always has the colour that stands out most from the background, so it is the first thing you see |
-| Panels and controls | Every panel (Settings, How to Play, Sticker Book, Pause, Win / Lose) is a lavender sticker with a white border and a dark outline, and its title sits on a pink ribbon across the top edge. The polka dots inside are a tiled layer, so they stay round at every panel size. The Settings slider, checkbox and dropdown are in the same sticker style. I made these pictures with Nano Banana (Gemini) on a green background, then cut them out and 9-sliced them for Unity |
+| Panels and controls | Every panel (Settings, How to Play, Sticker Book, Pause, Win / Lose) is a lavender sticker with a white border and a dark outline, and its title sits on a pink ribbon across the top edge. The polka dots inside are a tiled layer, so they stay round at every panel size. The Settings sliders are in the same sticker style. I made these pictures with Nano Banana (Gemini) on a green background, then cut them out and 9-sliced them for Unity |
 | Reference resolution | 1920 × 1080, Match 0.5 |
 
 I use dark blue for all the text, because white text is hard to read on pink and lavender.
@@ -85,7 +85,7 @@ Update the Status column as you work.
 | 1 | Splash | Pink polka dot sticker background, logo, tagline, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, a floating object in the page's theme (a Christmas tree, a strawberry, a planet or a beach ball), a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
-| 4 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu | Done |
+| 4 | Settings | Music and Sounds sliders, Quality as two buttons (Mobile / PC, the one in use is pink), a Reset button that empties the Sticker Book (it asks "SURE?" first), Back | Main Menu | Done |
 | 5 | Game HUD | The gift box with 30 stickers, hearts, the sticker bar with a counter, the timer, the Pause button | Pause, Game Over / Win | Done |
 | 6 | Pause | How many stickers and how much time are left, Resume, Restart, Main Menu | Game, Main Menu | Done |
 | 7 | Game Over / Win | YOU WIN!, TIME'S UP! or OUT OF HEARTS!, up to 3 stars, the time left or the stickers you peeled, Restart, Main Menu | Game, Main Menu | Done |
