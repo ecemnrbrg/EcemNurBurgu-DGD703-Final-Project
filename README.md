@@ -86,7 +86,7 @@ Update the Status column as you work.
 |---|---|---|---|---|
 | 1 | Splash | Polka dot sticker background, PEEL PARTY as nine letter stickers, tagline, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, a floating object in the page's theme (a Christmas tree, a strawberry, a planet or a beach ball), a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
-| 3 | Level Select | A polka dot page in the colour of the Main Menu theme, Level 1 (Christmas Box), 5 locked levels with "Coming soon": every level is a new object covered in stickers (planned: 2 laptop, 3 suitcase, 4 skateboard, 5 guitar, 6 water bottle, things people really put stickers on). The locked cards only show the plain purple shape of the object with a white lock on it, so you can guess but not see it, Back | Game, Main Menu | Done |
+| 3 | Level Select | A polka dot page in the colour of the Main Menu theme, Level 1 (Christmas Box: open from the start, but its box is only a plain pink shape until you have played it once), 5 locked levels with "Coming soon": every level is a new object covered in stickers (planned: 2 laptop, 3 suitcase, 4 skateboard, 5 guitar, 6 water bottle, things people really put stickers on). The locked cards only show the plain purple shape of the object with a white lock on it, so you can guess but not see it, Back | Game, Main Menu | Done |
 | 4 | Settings | Music and Sounds sliders, Quality as two buttons (Mobile / PC, the one in use is pink), Back | Main Menu | Done |
 | 5 | Game HUD | The gift box with 30 stickers, hearts, the sticker bar with a counter, the timer, the Pause button | Pause, Game Over / Win | Done |
 | 6 | Pause | How many stickers and how much time are left, Resume, Settings (Music and Sounds sliders and Quality, so you can change the music while you play), Restart, Main Menu | Game, Main Menu | Done |
@@ -112,6 +112,7 @@ At least 5 different effects across the project.
 | 7 | Settings, How to Play and Sticker Book panels | Pop in and fade in, close faster | Open / close | DOScale, DOFade | Done |
 | 8 | Music checkmark | Pops in | Music turned on | DOScale | Done |
 | 9 | Level cards | Pop in one by one | Level select opens | DOScale + SetDelay | Done |
+| 9b | Level 1 box | The first time you come back to Select Level after playing Level 1, the real box pops and wiggles out of its plain shape | Level 1 played for the first time | DOPunchScale, DOPunchRotation | Done |
 | 10 | Locked level card | Shakes | Click | DOShakeRotation | Done |
 | 11 | Main Menu background | The background is a big polka dot sticker with a soft colour gradient, a white border and a lifted, rolled corner. Click the corner and the sticker peels off, and a new colour comes out. Every colour has its own little stickers with soft shadows (Christmas stickers on the first one) | Click on the corner | DOTween.To | Done |
 | 12 | Main Menu theme | Every page has its own title and button colours. The title and the buttons are on the page, so they peel off with it, and the next page already shows them in its own colours | Click on the corner | DOTween.To | Done |

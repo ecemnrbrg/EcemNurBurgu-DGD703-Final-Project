@@ -103,6 +103,8 @@ public class PeelGame : MonoBehaviour
     private void Start()
     {
         playing = true;
+        PlayerPrefs.SetInt(LevelSelectMenu.Level1PlayedKey, 1);   // the Level Select may show the box now
+        PlayerPrefs.Save();
         UpdateBar(false);
         UpdateTimer();
         ShowBanner();

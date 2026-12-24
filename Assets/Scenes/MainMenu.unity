@@ -1719,6 +1719,10 @@ MonoBehaviour:
   - {fileID: 1802475333}
   popDuration: 0.35
   delayBetweenCards: 0.06
+  level1Picture: {fileID: 1008940670}
+  level1Box: {fileID: 21300000, guid: 36f50f306067f6b504188ecb81699792, type: 3}
+  level1Hidden: {fileID: 21300000, guid: 6b7c99b1cf734422911cd044510fbb36, type: 3}
+  hiddenColour: {r: 0.64, g: 0.11, b: 0.31, a: 0.45}
 --- !u!1 &533167278
 GameObject:
   m_ObjectHideFlags: 0
@@ -4502,14 +4506,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.64, g: 0.11, b: 0.31, a: 0.45}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 36f50f306067f6b504188ecb81699792, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6b7c99b1cf734422911cd044510fbb36, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
