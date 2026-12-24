@@ -156,7 +156,7 @@ public class PeelGame : MonoBehaviour
             return;
         }
         peeled++;
-        PlayerPrefs.SetInt("Sticker_" + piece.StickerId, 1);   // it goes into the Sticker Book
+        PlayerPrefs.SetInt(StickerBook.KeyPrefix + piece.StickerId, 1);   // it goes into the Sticker Book
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlayPeel();
