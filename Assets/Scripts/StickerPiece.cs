@@ -16,9 +16,11 @@ public class StickerPiece : MonoBehaviour
     private const int Grid = 24;               // the picture is checked on a 24 x 24 grid
     private const float BodyAlpha = 0.5f;      // more opaque than this = the sticker itself
     private const int Cells = 20;              // the bendable sticker is 20 x 20 little squares
-    private const float CurlRadius = 0.02f;    // how round the bend of a peeling sticker is
-    private const float PeelAngle = 2.7f;      // the peeled part goes back over the sticker at about 155 degrees (in radians)
     private const float PullToPeel = 0.75f;    // how much the sticker peels for every unit you pull
+
+    // the four ways a peeled sticker can fly to the sticker bar
+    private enum FlyStyle { Spin, Flip, Flutter, Roll }
+    private static int lastStyle = -1;
 
     public string StickerId { get; private set; }
     public int Face { get; private set; }
@@ -54,6 +56,8 @@ public class StickerPiece : MonoBehaviour
     private int[] quadOrder;
     private Vector2 peelDirection = new Vector2(0.8f, 0.6f);
     private Color tint = Color.white;
+    private float curl;        // how round the bend is: every sticker peels a little differently
+    private float liftAngle;   // how far the peeled part goes back over the sticker (in radians)
 
     public void Setup(string id, Sprite stickerSprite, Material material, int face, int order, Vector2 facePosition, float size, float rotation)
     {
@@ -63,6 +67,8 @@ public class StickerPiece : MonoBehaviour
         FacePosition = facePosition;
         sprite = stickerSprite;
         angle = rotation;
+        curl = Random.Range(0.016f, 0.026f);
+        liftAngle = Random.Range(2.55f, 2.85f);
 
         // the whole picture, also its see-through edge (the part Unity draws can be smaller)
         pictureSize = sprite.rect.size / sprite.pixelsPerUnit;
@@ -251,7 +257,7 @@ public class StickerPiece : MonoBehaviour
         float fold = start + PeelAmount * (end - start);   // the line where the sticker bends
         float lifted = fold - start;
         // how far the peeled part reaches over the sticker; its soft shadow goes that far
-        float shadowReach = Mathf.Max(0f, lifted - PeelAngle * CurlRadius) * -Mathf.Cos(PeelAngle) + 0.03f;
+        float shadowReach = Mathf.Max(0f, lifted - liftAngle * curl) * -Mathf.Cos(liftAngle) + 0.03f;
 
         int n = Cells + 1;
         for (int i = 0; i < flat.Length; i++)
@@ -265,20 +271,20 @@ public class StickerPiece : MonoBehaviour
             float light = 1f;
             if (PeelAmount > 0f && behind > 0f)
             {
-                float a = behind / CurlRadius;
-                if (a <= PeelAngle)
+                float a = behind / curl;
+                if (a <= liftAngle)
                 {
                     // on the round bend
-                    along = fold - CurlRadius * Mathf.Sin(a);
-                    height = CurlRadius * (1f - Mathf.Cos(a));
-                    light = 1f - 0.3f * Mathf.Sin(a);
+                    along = fold - curl * Mathf.Sin(a);
+                    height = curl * (1f - Mathf.Cos(a));
+                    light = 1f - 0.3f * Mathf.Abs(Mathf.Sin(a));
                 }
                 else
                 {
                     // after the bend the peeled part goes on straight, up and over the sticker
-                    float straight = behind - PeelAngle * CurlRadius;
-                    along = fold - CurlRadius * Mathf.Sin(PeelAngle) - straight * Mathf.Cos(PeelAngle);
-                    height = CurlRadius * (1f - Mathf.Cos(PeelAngle)) + straight * Mathf.Sin(PeelAngle);
+                    float straight = behind - liftAngle * curl;
+                    along = fold - curl * Mathf.Sin(liftAngle) - straight * Mathf.Cos(liftAngle);
+                    height = curl * (1f - Mathf.Cos(liftAngle)) + straight * Mathf.Sin(liftAngle);
                     light = 0.9f;
                 }
             }
@@ -308,6 +314,18 @@ public class StickerPiece : MonoBehaviour
     private void SetPeel(float amount)
     {
         PeelAmount = Mathf.Clamp01(amount);
+        Bend();
+    }
+
+    private void SetCurl(float radius)
+    {
+        curl = radius;
+        Bend();
+    }
+
+    private void SetLiftAngle(float radians)
+    {
+        liftAngle = radians;
         Bend();
     }
 
@@ -373,7 +391,8 @@ public class StickerPiece : MonoBehaviour
 
     /// <summary>
     /// The sticker peels all the way off the box (it goes on by itself when you let go), then it
-    /// comes free and flies to the sticker bar, spinning and getting smaller.
+    /// comes free and flies to the sticker bar, getting smaller. Every peel flies in another way
+    /// than the one before: spinning, flipping over, fluttering like a leaf, or rolled up like a scroll.
     /// </summary>
     public void PlayPeel(Vector3 target, float duration)
     {
@@ -382,21 +401,59 @@ public class StickerPiece : MonoBehaviour
         DOTween.Kill(this);
         meshRenderer.sortingOrder = 1000 + Order;
         Sequence fly = DOTween.Sequence().SetTarget(this).SetLink(gameObject);
-        float rest = 0f;
+        float time = 0f;
         if (PeelAmount < 0.999f)
         {
             // the rest of the peel, until the whole sticker is off the box
-            rest = 0.15f + 0.35f * (1f - PeelAmount);
+            float rest = 0.15f + 0.35f * (1f - PeelAmount);
             fly.Append(DOTween.To(() => PeelAmount, SetPeel, 1f, rest).SetEase(Ease.InOutSine));
+            time += rest;
         }
+
+        int style = Random.Range(0, 4);
+        if (style == lastStyle)
+        {
+            style = (style + 1) % 4;
+        }
+        lastStyle = style;
+        if ((FlyStyle)style == FlyStyle.Roll)
+        {
+            // it rolls up into a little tube first
+            fly.Append(DOTween.To(() => curl, SetCurl, 0.06f, 0.25f).SetEase(Ease.OutQuad))
+               .Join(DOTween.To(() => liftAngle, SetLiftAngle, 6f, 0.25f).SetEase(Ease.OutQuad));
+            time += 0.25f;
+        }
+
         Vector3 lifted = transform.localPosition + new Vector3(0f, 0f, -0.2f);
         fly.Append(transform.DOLocalMove(lifted, 0.15f).SetEase(Ease.OutQuad))   // it comes free
-           .Join(transform.DOScale(1.1f, 0.15f))
-           .Append(transform.DOMove(target, duration).SetEase(Ease.InQuad))      // and flies to the bar
-           .Join(transform.DOScale(0f, duration).SetEase(Ease.InQuad))
-           .Join(transform.DOLocalRotate(new Vector3(0f, 0f, 360f), duration, RotateMode.LocalAxisAdd))
+           .Join(transform.DOScale(1.1f, 0.15f));
+        time += 0.15f;
+        switch ((FlyStyle)style)
+        {
+            case FlyStyle.Spin:
+                fly.Append(transform.DOMove(target, duration).SetEase(Ease.InQuad))
+                   .Join(transform.DOLocalRotate(new Vector3(0f, 0f, 360f), duration, RotateMode.LocalAxisAdd));
+                break;
+            case FlyStyle.Flip:
+                // it turns over and over, like a coin
+                fly.Append(transform.DOMove(target, duration).SetEase(Ease.InQuad))
+                   .Join(transform.DOLocalRotate(new Vector3(360f, 0f, 0f), duration, RotateMode.LocalAxisAdd));
+                break;
+            case FlyStyle.Flutter:
+                // it jumps up and swings from side to side, and gets a bit flatter, like a loose sheet
+                fly.Append(transform.DOJump(target, 0.35f, 1, duration).SetEase(Ease.InOutQuad))
+                   .Join(transform.DOPunchRotation(new Vector3(0f, 0f, 35f), duration, 5, 0.6f))
+                   .Join(DOTween.To(() => PeelAmount, SetPeel, 0.4f, duration));
+                break;
+            default:
+                // the little roll turns a bit on its way
+                fly.Append(transform.DOMove(target, duration).SetEase(Ease.InQuad))
+                   .Join(transform.DOLocalRotate(new Vector3(0f, 0f, 120f), duration, RotateMode.LocalAxisAdd));
+                break;
+        }
+        fly.Join(transform.DOScale(0f, duration).SetEase(Ease.InQuad))
            .OnComplete(() => Destroy(gameObject));
-        ArriveIn = rest + 0.15f + duration;
+        ArriveIn = time + duration;
     }
 
     /// <summary>The sticker was pulled while another one was on it: it lifts a tiny bit, shakes and flashes red.</summary>

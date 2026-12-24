@@ -20,6 +20,7 @@ public class AudioManager : MonoBehaviour
 
     private AudioSource musicSource;
     private AudioSource sfxSource;
+    private AudioSource peelSource;   // its own source, so every peel can sound a little higher or lower
 
     private void Awake()
     {
@@ -41,6 +42,10 @@ public class AudioManager : MonoBehaviour
         sfxSource = gameObject.AddComponent<AudioSource>();
         sfxSource.playOnAwake = false;
         sfxSource.volume = clickVolume;
+
+        peelSource = gameObject.AddComponent<AudioSource>();
+        peelSource.playOnAwake = false;
+        peelSource.volume = clickVolume;
 
         // Load the saved settings
         AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
@@ -65,7 +70,9 @@ public class AudioManager : MonoBehaviour
     {
         if (peelClip != null)
         {
-            sfxSource.PlayOneShot(peelClip);
+            // a little higher or lower every time, so many peels in a row do not sound the same
+            peelSource.pitch = Random.Range(0.94f, 1.08f);
+            peelSource.PlayOneShot(peelClip);
         }
     }
 }
