@@ -33,6 +33,9 @@ public class PeelGame : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button pauseRestartButton;
     [SerializeField] private Button pauseMenuButton;
+    [SerializeField] private Button settingsButton;       // opens the settings card (music, sounds, quality)
+    [SerializeField] private RectTransform settingsCard;
+    [SerializeField] private Button settingsBackButton;
 
     [Header("Result")]
     [SerializeField] private CanvasGroup resultOverlay;
@@ -71,6 +74,11 @@ public class PeelGame : MonoBehaviour
         resumeButton.onClick.AddListener(Resume);
         pauseRestartButton.onClick.AddListener(Restart);
         pauseMenuButton.onClick.AddListener(GoToMenu);
+        if (settingsButton != null)
+        {
+            settingsButton.onClick.AddListener(OpenSettings);
+            settingsBackButton.onClick.AddListener(CloseSettings);
+        }
         resultRestartButton.onClick.AddListener(Restart);
         resultMenuButton.onClick.AddListener(GoToMenu);
     }
@@ -83,6 +91,11 @@ public class PeelGame : MonoBehaviour
         resumeButton.onClick.RemoveListener(Resume);
         pauseRestartButton.onClick.RemoveListener(Restart);
         pauseMenuButton.onClick.RemoveListener(GoToMenu);
+        if (settingsButton != null)
+        {
+            settingsButton.onClick.RemoveListener(OpenSettings);
+            settingsBackButton.onClick.RemoveListener(CloseSettings);
+        }
         resultRestartButton.onClick.RemoveListener(Restart);
         resultMenuButton.onClick.RemoveListener(GoToMenu);
     }
@@ -100,7 +113,11 @@ public class PeelGame : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (playing && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
-            if (paused)
+            if (paused && SettingsOpen)
+            {
+                CloseSettings();   // Esc in the settings goes back to the pause card
+            }
+            else if (paused)
             {
                 Resume();
             }
@@ -208,6 +225,11 @@ public class PeelGame : MonoBehaviour
         paused = true;
         box.InputEnabled = false;
         Time.timeScale = 0f;
+        if (settingsCard != null)
+        {
+            settingsCard.gameObject.SetActive(false);
+            pauseCard.gameObject.SetActive(true);
+        }
         if (pauseInfo != null)
         {
             pauseInfo.text = $"Stickers: {peeled} / {box.Total}    Time left: {Clock(timeLeft)}";
@@ -225,6 +247,30 @@ public class PeelGame : MonoBehaviour
         Time.timeScale = 1f;
         box.InputEnabled = true;
         CloseOverlay(pauseOverlay);
+    }
+
+    private bool SettingsOpen => settingsCard != null && settingsCard.gameObject.activeSelf;
+
+    // the pause card makes room for the settings card, and comes back with Back
+    public void OpenSettings()
+    {
+        pauseCard.gameObject.SetActive(false);
+        settingsCard.gameObject.SetActive(true);
+        PopCard(settingsCard);
+    }
+
+    public void CloseSettings()
+    {
+        settingsCard.gameObject.SetActive(false);
+        pauseCard.gameObject.SetActive(true);
+        PopCard(pauseCard);
+    }
+
+    private static void PopCard(RectTransform card)
+    {
+        card.DOKill();
+        card.localScale = Vector3.one * 0.8f;
+        card.DOScale(1f, 0.35f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(card.gameObject);
     }
 
     public void Restart()

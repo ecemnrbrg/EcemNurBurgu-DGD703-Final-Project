@@ -73,9 +73,12 @@ public class SettingsMenu : MonoBehaviour
             int index = i;
             qualityButtons[i].button.onClick.AddListener(() => SetQuality(index));
         }
-        resetButton.onClick.AddListener(ResetStickers);
         askingToReset = false;
-        resetLabel.text = "RESET";
+        if (resetButton != null)   // the settings in the game have no Reset button
+        {
+            resetButton.onClick.AddListener(ResetStickers);
+            resetLabel.text = "RESET";
+        }
     }
 
     private void OnDisable()
@@ -86,7 +89,10 @@ public class SettingsMenu : MonoBehaviour
         {
             q.button.onClick.RemoveAllListeners();
         }
-        resetButton.onClick.RemoveListener(ResetStickers);
+        if (resetButton != null)
+        {
+            resetButton.onClick.RemoveListener(ResetStickers);
+        }
         DOTween.Kill(this);
     }
 
@@ -117,7 +123,7 @@ public class SettingsMenu : MonoBehaviour
     private void ApplyQuality(int index)
     {
         int level = FindLevel(index);
-        if (level >= 0)
+        if (level >= 0 && level != QualitySettings.GetQualityLevel())
         {
             QualitySettings.SetQualityLevel(level, true);
         }

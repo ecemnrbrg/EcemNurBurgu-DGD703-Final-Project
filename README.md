@@ -87,7 +87,7 @@ Update the Status column as you work.
 | 3 | Level Select | Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
 | 4 | Settings | Music and Sounds sliders, Quality as two buttons (Mobile / PC, the one in use is pink), a Reset button that empties the Sticker Book (it asks "SURE?" first), Back | Main Menu | Done |
 | 5 | Game HUD | The gift box with 30 stickers, hearts, the sticker bar with a counter, the timer, the Pause button | Pause, Game Over / Win | Done |
-| 6 | Pause | How many stickers and how much time are left, Resume, Restart, Main Menu | Game, Main Menu | Done |
+| 6 | Pause | How many stickers and how much time are left, Resume, Settings (Music and Sounds sliders and Quality, so you can change the music while you play), Restart, Main Menu | Game, Main Menu | Done |
 | 7 | Game Over / Win | YOU WIN!, TIME'S UP! or OUT OF HEARTS!, up to 3 stars, the time left or the stickers you peeled, Restart, Main Menu | Game, Main Menu | Done |
 | 8 | How to Play | Four steps with pictures (how to peel and turn the box, only the top sticker, hearts and time, how to win), a "Made by" line, Back | Main Menu | Done |
 | 9 | Sticker Book | All 36 stickers in four rows (the ones you don't have yet are dark shapes), a counter, a hint, Back | Main Menu | Done |
