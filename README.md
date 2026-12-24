@@ -5,6 +5,7 @@
 **Name:** Ecem Nur Burgu · **Student No:** 240404055 · **GitHub:** [ecemnrbrg](https://github.com/ecemnrbrg)
 **Unity version:** 6000.6.7f1
 **Figma board:** https://www.figma.com/design/O2POWZpNGIhIdVkoR8GrsT
+**Gameplay video:** `Video/Ecem-Nur-Burgu-Gameplay.mp4`
 
 ## 1. Concept
 
@@ -73,6 +74,7 @@ Assets/
   Prefabs/
   Audio/
   Plugins/   DOTween
+Video/       Ecem-Nur-Burgu-Gameplay.mp4
 ```
 
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
@@ -138,3 +140,31 @@ I tested the game in class on 17 December.
 - What confused them: Nazlıcan said that the buttons and the game logo did not look like a part of the page, because the sticker went behind them when you peeled it. The other testers agreed with her.
 - What they liked: All of them liked the game in general.
 - What I changed after the test: I put the title and the buttons on the page. Now, when you peel the page, they peel off with it, and the next page already has its own title and buttons in its own colours. Later I put the floating object on the page too, and every colour got its own object: a Christmas tree (Christmas), a strawberry (pink), a planet (lavender) and a beach ball (yellow).
+
+## 10. AI Use
+
+I directed the UI of this game. I decided the theme, the screens, the colours and the feel, chose between different versions of the buttons, panels, animations and backgrounds, and tested every screen. AI tools helped me to build it, and after that I worked on the UI in the Unity Editor myself and changed what did not look or work right.
+
+What the AI tools helped with:
+
+- **Claude (Anthropic):**
+  - helped with the scripts: it wrote the C# code and the sticker shader from my requests
+  - helped to build the UI: it set up and changed the screens in the Unity scenes with my directions
+  - helped with the visuals: it drew the gradients, the Christmas room, the ribbon, the title sticker, the icons, the shapes of the locked levels and the Sticker Book with code
+  - made the music and the sounds with code
+  - helped me with this README and with the Figma board (the layout, the Style Guide, the Screen Flow, the Moodboard and the cover)
+- **Google Gemini (Nano Banana):** made the pictures of the stickers, the gift box in the menu, the panel, ribbon and slider art, and the wireframe drawing on my Figma board. Claude helped me write some of the prompts and cut the pictures into sprites.
+
+## 11. Credits & Licences
+
+| What | Made by | Link | Licence |
+|---|---|---|---|
+| Sniglet (font) | Haley Fiege and others | https://fonts.google.com/specimen/Sniglet | SIL Open Font License 1.1 (`Assets/Fonts/Sniglet_OFL.txt`) |
+| Nunito (font) | Vernon Adams and others | https://fonts.google.com/specimen/Nunito | SIL Open Font License 1.1 (`Assets/Fonts/Nunito_OFL.txt`) |
+| DOTween (plugin) | Demigiant | https://dotween.demigiant.com | https://dotween.demigiant.com/license.php |
+| TextMesh Pro, Universal RP, Input System | Unity Technologies | https://unity.com | Unity Companion License |
+| TimGM6mb (the instruments in the game music) | Tim Brechbill | https://packages.debian.org/sid/timgm6mb-soundfont | GPL-2 |
+| Stickers, gift box, panel, ribbon and slider pictures | Google Gemini, with my prompts | https://gemini.google.com | AI-generated, see AI Use |
+| Other art, music and sounds | Claude, with my directions | https://claude.ai | AI-generated, see AI Use |
+| Pictures on the Figma moodboard (only references, not in the game) | Monument Valley (ustwo games), A Little to the Left (Max Inferno), Unpacking (Witch Beam), Royal Match (Dream Games), Remove Sticker 3D | Steam pages, lazyweb.com | They belong to their owners |
+| Laptop photo on the Figma moodboard | Melissa Keizer | https://unsplash.com/photos/white-and-red-heart-and-flowers-stickers-Rh9gGrrwfJs | Unsplash License |
