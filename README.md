@@ -84,7 +84,7 @@ Update the Status column as you work.
 |---|---|---|---|---|
 | 1 | Splash | Polka dot sticker background, PEEL PARTY as nine letter stickers, tagline, loading bar | Main Menu (auto) | Done |
 | 2 | Main Menu | Title, one big Play button, How to Play and Settings buttons under it, the Sticker Book and Quit as icon buttons in the top corners, a floating object in the page's theme (a Christmas tree, a strawberry, a planet or a beach ball), a background you can peel | Level Select, Settings, How to Play, Sticker Book | Done |
-| 3 | Level Select | A polka dot page in the colour of the Main Menu theme, Level 1 (Christmas Box), 5 locked levels with "Coming soon", Back | Game, Main Menu | Done |
+| 3 | Level Select | A polka dot page in the colour of the Main Menu theme, Level 1 (Christmas Box), 5 locked levels with "Coming soon": every level is a new object covered in stickers (planned: 2 laptop, 3 suitcase, 4 skateboard, 5 guitar, 6 water bottle, things people really put stickers on). The locked cards only show the plain purple shape of the object with a white lock on it, so you can guess but not see it, Back | Game, Main Menu | Done |
 | 4 | Settings | Music and Sounds sliders, Quality as two buttons (Mobile / PC, the one in use is pink), Back | Main Menu | Done |
 | 5 | Game HUD | The gift box with 30 stickers, hearts, the sticker bar with a counter, the timer, the Pause button | Pause, Game Over / Win | Done |
 | 6 | Pause | How many stickers and how much time are left, Resume, Settings (Music and Sounds sliders and Quality, so you can change the music while you play), Restart, Main Menu | Game, Main Menu | Done |
