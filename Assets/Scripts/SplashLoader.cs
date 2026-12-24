@@ -58,6 +58,10 @@ public class SplashLoader : MonoBehaviour
 
     private void Awake()
     {
+        // the splash and the game move many things at once (every letter has 3 layers that hop),
+        // so DOTween gets room for enough tweens from the start
+        DOTween.SetTweensCapacity(800, 100);
+
         // Hide everything before the first frame is drawn
         logo.localScale = Vector3.one * 0.6f;
         logoGroup.alpha = 0f;
