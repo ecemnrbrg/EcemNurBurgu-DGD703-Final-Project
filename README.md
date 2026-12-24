@@ -122,6 +122,7 @@ At least 5 different effects across the project.
 | 20 | Timer | Turns red and jumps every second | Last 10 seconds | DOPunchScale | Done |
 | 21 | Pause and result panels | The dark background fades in and the card pops | Pause, win or lose | DOFade, DOScale | Done |
 | 22 | Gift box | Keeps turning a little and slows down after you let go, the zoom is smooth, and R turns it back to the start | Turn / mouse wheel / R | DOLocalRotateQuaternion | Done |
+| 23 | Music | The menus play the menu music. When Level 1 starts, it fades into a slow Christmas waltz on a music box, and it fades back when you go to the menu | Scene changes | Coroutine (volume fade) | Done |
 
 ## 9. Playtest
 

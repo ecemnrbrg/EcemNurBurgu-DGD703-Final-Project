@@ -393,6 +393,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicClip: {fileID: 8300000, guid: 7faf29ec1b0dc00a8bfc37e5ee07557c, type: 3}
+  gameMusicClip: {fileID: 8300000, guid: 4d574e938b0140d3aa282490aeb22b0a, type: 3}
+  gameScene: Game
   clickClip: {fileID: 8300000, guid: c66a782ce06098bd8c2a11b81747e4bf, type: 3}
   peelClip: {fileID: 8300000, guid: 19d2fba9bcb9d02354d3e2b2ab26ba7a, type: 3}
   musicVolume: 0.5
