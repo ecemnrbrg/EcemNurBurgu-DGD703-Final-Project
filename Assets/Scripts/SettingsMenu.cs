@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// </summary>
 public class SettingsMenu : MonoBehaviour
 {
-    private const string QualityKey = "Quality";
+    private const string QualityKey = "QualityLevel";
 
     [Serializable]
     public class ButtonLook
