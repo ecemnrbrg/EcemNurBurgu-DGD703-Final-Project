@@ -9325,9 +9325,6 @@ MonoBehaviour:
     frame: {fileID: 21300000, guid: a6f571c7c390132d3586515fd4c45174, type: 3}
     key: {fileID: 21300000, guid: c057544ed4b75256a6ac56cde1945738, type: 3}
     front: {fileID: 21300000, guid: 04d217acda25a234cdddd8378e32eef6, type: 3}
-  resetButton: {fileID: 0}
-  resetLabel: {fileID: 0}
-  stickerBook: {fileID: 0}
 --- !u!1 &1729120744
 GameObject:
   m_ObjectHideFlags: 0

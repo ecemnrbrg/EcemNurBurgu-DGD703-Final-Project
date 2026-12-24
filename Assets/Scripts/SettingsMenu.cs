@@ -1,12 +1,11 @@
 using System;
-using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
 /// The controls in the settings panel: a Music slider, a Sounds slider (clicks and peels),
-/// two Quality buttons (the one in use is pink) and a button that empties the Sticker Book.
+/// and two Quality buttons (the one in use is pink).
 /// Every change is saved with PlayerPrefs, so it is still there next time.
 /// </summary>
 public class SettingsMenu : MonoBehaviour
@@ -36,12 +35,6 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private QualityButton[] qualityButtons;   // MOBILE and PC: the label is the name of the quality level
     [SerializeField] private ButtonLook selectedLook;          // pink: the quality in use
     [SerializeField] private ButtonLook normalLook;
-    [SerializeField] private Button resetButton;
-    [SerializeField] private TMP_Text resetLabel;
-    [SerializeField] private StickerBook stickerBook;
-
-    private bool askingToReset;
-
     private void Awake()
     {
         musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(AudioManager.MusicVolumeKey, 0.8f));
@@ -73,12 +66,6 @@ public class SettingsMenu : MonoBehaviour
             int index = i;
             qualityButtons[i].button.onClick.AddListener(() => SetQuality(index));
         }
-        askingToReset = false;
-        if (resetButton != null)   // the settings in the game have no Reset button
-        {
-            resetButton.onClick.AddListener(ResetStickers);
-            resetLabel.text = "RESET";
-        }
     }
 
     private void OnDisable()
@@ -89,11 +76,6 @@ public class SettingsMenu : MonoBehaviour
         {
             q.button.onClick.RemoveAllListeners();
         }
-        if (resetButton != null)
-        {
-            resetButton.onClick.RemoveListener(ResetStickers);
-        }
-        DOTween.Kill(this);
     }
 
     public void SetMusic(float volume)
@@ -154,25 +136,5 @@ public class SettingsMenu : MonoBehaviour
             qualityButtons[i].key.sprite = look.key;
             qualityButtons[i].front.sprite = look.front;
         }
-    }
-
-    // the first click asks "SURE?", a second click in 3 seconds empties the Sticker Book
-    private void ResetStickers()
-    {
-        DOTween.Kill(this);
-        if (!askingToReset)
-        {
-            askingToReset = true;
-            resetLabel.text = "SURE?";
-            DOVirtual.DelayedCall(3f, () => { askingToReset = false; resetLabel.text = "RESET"; }, true).SetTarget(this);
-            return;
-        }
-        askingToReset = false;
-        if (stickerBook != null)
-        {
-            stickerBook.ResetAll();
-        }
-        resetLabel.text = "DONE!";
-        DOVirtual.DelayedCall(1.5f, () => resetLabel.text = "RESET", true).SetTarget(this);
     }
 }

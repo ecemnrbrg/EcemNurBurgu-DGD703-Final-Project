@@ -86,17 +86,6 @@ public class StickerBook : MonoBehaviour
         }
     }
 
-    /// <summary>Forgets every sticker found, so the book is empty again (for a new player or a test).</summary>
-    public void ResetAll()
-    {
-        foreach (Slot slot in slots)
-        {
-            PlayerPrefs.DeleteKey(Key(slot));
-        }
-        PlayerPrefs.Save();
-        Refresh();
-    }
-
     private static string Key(Slot slot)
     {
         return "Sticker_" + slot.id;
