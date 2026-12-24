@@ -142,17 +142,12 @@ I tested the game in class on 17 December.
 - What I changed after the test: I put the title and the buttons on the page. Now, when you peel the page, they peel off with it, and the next page already has its own title and buttons in its own colours. Later I put the floating object on the page too, and every colour got its own object: a Christmas tree (Christmas), a strawberry (pink), a planet (lavender) and a beach ball (yellow).
 
 ## 10. AI Use
-
-I directed the UI of this game. I decided the theme, the screens, the colours and the feel, chose between different versions of the buttons, panels, animations and backgrounds, and tested every screen. AI tools helped me to build it, and after that I worked on the UI in the Unity Editor myself and changed what did not look or work right.
-
-What the AI tools helped with:
-
+I designed the UI myself.
 - **Claude (Anthropic):**
   - helped with the scripts: it wrote the C# code and the sticker shader from my requests
-  - helped to build the UI: it set up and changed the screens in the Unity scenes with my directions
   - helped with the visuals: it drew the gradients, the Christmas room, the ribbon, the title sticker, the icons, the shapes of the locked levels and the Sticker Book with code
   - made the music and the sounds with code
-  - helped me with this README and with the Figma board (the layout, the Style Guide, the Screen Flow, the Moodboard and the cover)
+  - helped me with this README 
 - **Google Gemini (Nano Banana):** made the pictures of the stickers, the gift box in the menu, the panel, ribbon and slider art, and the wireframe drawing on my Figma board. Claude helped me write some of the prompts and cut the pictures into sprites.
 
 ## 11. Credits & Licences
