@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// </summary>
 public class SettingsMenu : MonoBehaviour
 {
-    private const string QualityKey = "QualityLevel";
+    private const string QualityKey = "QualityButton";
 
     [Serializable]
     public class ButtonLook
@@ -33,7 +33,7 @@ public class SettingsMenu : MonoBehaviour
 
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider soundSlider;
-    [SerializeField] private QualityButton[] qualityButtons;   // one for each quality level, in order
+    [SerializeField] private QualityButton[] qualityButtons;   // MOBILE and PC: the label is the name of the quality level
     [SerializeField] private ButtonLook selectedLook;          // pink: the quality in use
     [SerializeField] private ButtonLook normalLook;
     [SerializeField] private Button resetButton;
@@ -47,15 +47,21 @@ public class SettingsMenu : MonoBehaviour
         musicSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(AudioManager.MusicVolumeKey, 0.8f));
         soundSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(AudioManager.SoundVolumeKey, 1f));
 
-        // Quality: one button for each quality level of the project
-        string[] names = QualitySettings.names;
-        for (int i = 0; i < qualityButtons.Length; i++)
+        // Quality: each button is named after a quality level ("MOBILE", "PC").
+        // The names are written on the buttons, so they never show up empty.
+        int chosen = PlayerPrefs.GetInt(QualityKey, -1);
+        if (chosen < 0 || chosen >= qualityButtons.Length)
         {
-            qualityButtons[i].label.text = i < names.Length ? names[i].ToUpper() : "";
+            chosen = qualityButtons.Length - 1;
+            for (int i = 0; i < qualityButtons.Length; i++)
+            {
+                if (FindLevel(i) == QualitySettings.GetQualityLevel())
+                {
+                    chosen = i;
+                }
+            }
         }
-        int quality = Mathf.Clamp(PlayerPrefs.GetInt(QualityKey, QualitySettings.GetQualityLevel()), 0, names.Length - 1);
-        QualitySettings.SetQualityLevel(quality, true);
-        ShowQuality(quality);
+        ApplyQuality(chosen);
     }
 
     private void OnEnable()
@@ -104,13 +110,32 @@ public class SettingsMenu : MonoBehaviour
 
     public void SetQuality(int index)
     {
-        if (index >= QualitySettings.names.Length)
-        {
-            return;
-        }
-        QualitySettings.SetQualityLevel(index, true);
+        ApplyQuality(index);
         PlayerPrefs.SetInt(QualityKey, index);
+    }
+
+    private void ApplyQuality(int index)
+    {
+        int level = FindLevel(index);
+        if (level >= 0)
+        {
+            QualitySettings.SetQualityLevel(level, true);
+        }
         ShowQuality(index);
+    }
+
+    // the quality level with the same name as the button, or -1 if the project has none
+    private int FindLevel(int button)
+    {
+        string[] names = QualitySettings.names;
+        for (int i = 0; i < names.Length; i++)
+        {
+            if (string.Equals(names[i], qualityButtons[button].label.text, StringComparison.OrdinalIgnoreCase))
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 
     // the button of the quality in use is pink, the other one is lavender
