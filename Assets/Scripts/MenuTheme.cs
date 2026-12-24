@@ -31,6 +31,7 @@ public class MenuTheme : MonoBehaviour
         public Sprite heroObject;            // the big object on the right of the page
         public Sprite panel;                 // the panel sticker in this colour
         public Sprite ribbon;                // the ribbon on top of the panels
+        public Sprite sliderFill;            // the full part of the Settings sliders (same colour as the ribbon)
         public ButtonSprites panelButtons;   // Back in the panels
     }
 
@@ -55,6 +56,7 @@ public class MenuTheme : MonoBehaviour
     [SerializeField] private Image[] panels;           // the panels and their ribbons and Back buttons
     [SerializeField] private Image[] ribbons;
     [SerializeField] private ThemedButton[] panelButtons;
+    [SerializeField] private Image[] sliderFills;
     [SerializeField] private Theme[] themes;           // one for each background colour, in the same order
 
     private void OnEnable()
@@ -100,6 +102,10 @@ public class MenuTheme : MonoBehaviour
         foreach (Image ribbon in ribbons)
         {
             SetSprite(ribbon, theme.ribbon);
+        }
+        foreach (Image fill in sliderFills)
+        {
+            SetSprite(fill, theme.sliderFill);
         }
         foreach (ThemedButton button in panelButtons)
         {
